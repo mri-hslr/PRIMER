@@ -1,0 +1,419 @@
+[
+  {
+    "question": "Find the remainder when p(x) = -x^2 - 3x + 4 is divided by (x - 4).",
+    "answer": "-24",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x - 4 = 0 gives x = 4. The remainder is p(4) = -24.",
+    "wrong_options": [
+      {
+        "text": "0",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "4",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "-1",
+        "misconception": "leading_coefficient_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -1,
+        -3,
+        4
+      ],
+      "divisor": [
+        1,
+        -4
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0001",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = 2x^2 - 5x + 1 is divided by (x - 1).",
+    "answer": "-2",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x - 1 = 0 gives x = 1. The remainder is p(1) = -2.",
+    "wrong_options": [
+      {
+        "text": "8",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "1",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "2",
+        "misconception": "leading_coefficient_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        2,
+        -5,
+        1
+      ],
+      "divisor": [
+        1,
+        -1
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0002",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -x^2 - 5x + 5 is divided by (x - 2).",
+    "answer": "-9",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x - 2 = 0 gives x = 2. The remainder is p(2) = -9.",
+    "wrong_options": [
+      {
+        "text": "11",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "5",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "-1",
+        "misconception": "sum_of_coefficients_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -1,
+        -5,
+        5
+      ],
+      "divisor": [
+        1,
+        -2
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0003",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -4x^3 + 4x^2 + 2x + 5 is divided by (x + 3).",
+    "answer": "143",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x + 3 = 0 gives x = -3. The remainder is p(-3) = 143.",
+    "wrong_options": [
+      {
+        "text": "-61",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "5",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "7",
+        "misconception": "sum_of_coefficients_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -4,
+        4,
+        2,
+        5
+      ],
+      "divisor": [
+        1,
+        3
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0004",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -4x^3 - 2x^2 - x - 1 is divided by (x + 3).",
+    "answer": "92",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x + 3 = 0 gives x = -3. The remainder is p(-3) = 92.",
+    "wrong_options": [
+      {
+        "text": "-130",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "-1",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "-8",
+        "misconception": "sum_of_coefficients_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -4,
+        -2,
+        -1,
+        -1
+      ],
+      "divisor": [
+        1,
+        3
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0005",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = 2x^3 + 5 is divided by (x + 2).",
+    "answer": "-11",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x + 2 = 0 gives x = -2. The remainder is p(-2) = -11.",
+    "wrong_options": [
+      {
+        "text": "21",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "5",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "7",
+        "misconception": "sum_of_coefficients_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        2,
+        0,
+        0,
+        5
+      ],
+      "divisor": [
+        1,
+        2
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0006",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -4x^3 + 5x^2 - 3x + 1 is divided by (x + 2).",
+    "answer": "59",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting x + 2 = 0 gives x = -2. The remainder is p(-2) = 59.",
+    "wrong_options": [
+      {
+        "text": "-17",
+        "misconception": "used_wrong_sign_of_root"
+      },
+      {
+        "text": "1",
+        "misconception": "constant_term_as_remainder"
+      },
+      {
+        "text": "-1",
+        "misconception": "sum_of_coefficients_as_remainder"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -4,
+        5,
+        -3,
+        1
+      ],
+      "divisor": [
+        1,
+        2
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0007",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -3x^3 - 4x^2 + 5x + 5 is divided by (3x - 4).",
+    "answer": "-23/9",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting 3x - 4 = 0 gives x = 4/3. The remainder is p(4/3) = -23/9.",
+    "wrong_options": [
+      {
+        "text": "-5/3",
+        "misconception": "wrong_sign_of_root"
+      },
+      {
+        "text": "335/64",
+        "misconception": "inverted_root"
+      },
+      {
+        "text": "-231",
+        "misconception": "forgot_to_divide_by_b"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -3,
+        -4,
+        5,
+        5
+      ],
+      "divisor": [
+        3,
+        -4
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0008",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = -x^3 + 4x^2 - 2x - 5 is divided by (3x - 1).",
+    "answer": "-142/27",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting 3x - 1 = 0 gives x = 1/3. The remainder is p(1/3) = -142/27.",
+    "wrong_options": [
+      {
+        "text": "-104/27",
+        "misconception": "wrong_sign_of_root"
+      },
+      {
+        "text": "-2",
+        "misconception": "inverted_root"
+      },
+      {
+        "text": "-4",
+        "misconception": "forgot_to_divide_by_b"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        -1,
+        4,
+        -2,
+        -5
+      ],
+      "divisor": [
+        3,
+        -1
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0009",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the remainder when p(x) = 4x^3 + 2x + 2 is divided by (3x - 4).",
+    "answer": "382/27",
+    "hints": [
+      "Use the Remainder Theorem: the remainder is p at the value that makes the divisor zero.",
+      "Set the divisor equal to 0 and find x.",
+      "Put that value of x in p(x)."
+    ],
+    "solution": "Setting 3x - 4 = 0 gives x = 4/3. The remainder is p(4/3) = 382/27.",
+    "wrong_options": [
+      {
+        "text": "-274/27",
+        "misconception": "wrong_sign_of_root"
+      },
+      {
+        "text": "83/16",
+        "misconception": "inverted_root"
+      },
+      {
+        "text": "266",
+        "misconception": "forgot_to_divide_by_b"
+      }
+    ],
+    "check": {
+      "kind": "remainder",
+      "p": [
+        4,
+        0,
+        2,
+        2
+      ],
+      "divisor": [
+        3,
+        -4
+      ]
+    },
+    "id": "c9.poly.remainder_theorem.0010",
+    "concept_id": "c9.poly.remainder_theorem",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

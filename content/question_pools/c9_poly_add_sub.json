@@ -1,0 +1,507 @@
+[
+  {
+    "question": "Find p(x) + q(x), where p(x) = 8x^2 + 6x + 2 and q(x) = -7x^2 - 6x - 8.",
+    "answer": "x^2 - 6",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = x^2 - 6.",
+    "wrong_options": [
+      {
+        "text": "15x^2 + 12x + 10",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "x^2 + 6",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "8x^2 - 6",
+        "misconception": "ignored_leading_term_of_second"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        8,
+        6,
+        2
+      ],
+      "q": [
+        -7,
+        -6,
+        -8
+      ],
+      "answer_coeffs": [
+        1,
+        0,
+        -6
+      ]
+    },
+    "id": "c9.poly.add_sub.0001",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = -6x^2 + 3x - 9 and q(x) = 9x^2 + 2x - 1.",
+    "answer": "3x^2 + 5x - 10",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = 3x^2 + 5x - 10.",
+    "wrong_options": [
+      {
+        "text": "-15x^2 + x - 8",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "3x^2 + 5x + 10",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "3x^2 - 10",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        -6,
+        3,
+        -9
+      ],
+      "q": [
+        9,
+        2,
+        -1
+      ],
+      "answer_coeffs": [
+        3,
+        5,
+        -10
+      ]
+    },
+    "id": "c9.poly.add_sub.0002",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = 7x^2 - 5x + 9 and q(x) = -8x^2 - 3x - 5.",
+    "answer": "-x^2 - 8x + 4",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = -x^2 - 8x + 4.",
+    "wrong_options": [
+      {
+        "text": "15x^2 - 2x + 14",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "-x^2 - 8x - 4",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "-x^2 + 4",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        7,
+        -5,
+        9
+      ],
+      "q": [
+        -8,
+        -3,
+        -5
+      ],
+      "answer_coeffs": [
+        -1,
+        -8,
+        4
+      ]
+    },
+    "id": "c9.poly.add_sub.0003",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = -2x^3 + 3x^2 + 2x - 6 and q(x) = -6x^3 - 5x^2 - 2x + 2.",
+    "answer": "-8x^3 - 2x^2 - 4",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = -8x^3 - 2x^2 - 4.",
+    "wrong_options": [
+      {
+        "text": "4x^3 + 8x^2 + 4x - 8",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "-8x^3 - 2x^2 + 4",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "-8x^3 - 4",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        -2,
+        3,
+        2,
+        -6
+      ],
+      "q": [
+        -6,
+        -5,
+        -2,
+        2
+      ],
+      "answer_coeffs": [
+        -8,
+        -2,
+        0,
+        -4
+      ]
+    },
+    "id": "c9.poly.add_sub.0004",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) - q(x), where p(x) = -2x^3 - 6x^2 + 5x + 5 and q(x) = x^3 + x^2 - 5x + 5.",
+    "answer": "-3x^3 - 7x^2 + 10x",
+    "hints": [
+      "Subtracting means change the sign of every term of q(x), then add.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) - q(x) = -3x^3 - 7x^2 + 10x.",
+    "wrong_options": [
+      {
+        "text": "-x^3 - 5x^2 + 10",
+        "misconception": "added_instead_of_subtracting"
+      },
+      {
+        "text": "-3x^3 - 5x^2 + 10",
+        "misconception": "sign_not_distributed"
+      },
+      {
+        "text": "-3x^3 - 7x^2 + 10x + 10",
+        "misconception": "sign_not_changed_on_last_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "sub",
+      "p": [
+        -2,
+        -6,
+        5,
+        5
+      ],
+      "q": [
+        1,
+        1,
+        -5,
+        5
+      ],
+      "answer_coeffs": [
+        -3,
+        -7,
+        10,
+        0
+      ]
+    },
+    "id": "c9.poly.add_sub.0005",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) - q(x), where p(x) = 6x^3 + 9x^2 + x + 4 and q(x) = 3x^3 + 9x^2 + 2x + 4.",
+    "answer": "3x^3 - x",
+    "hints": [
+      "Subtracting means change the sign of every term of q(x), then add.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) - q(x) = 3x^3 - x.",
+    "wrong_options": [
+      {
+        "text": "9x^3 + 18x^2 + 3x + 8",
+        "misconception": "added_instead_of_subtracting"
+      },
+      {
+        "text": "3x^3 + 18x^2 + 3x + 8",
+        "misconception": "sign_not_distributed"
+      },
+      {
+        "text": "3x^3 - x + 8",
+        "misconception": "sign_not_changed_on_last_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "sub",
+      "p": [
+        6,
+        9,
+        1,
+        4
+      ],
+      "q": [
+        3,
+        9,
+        2,
+        4
+      ],
+      "answer_coeffs": [
+        3,
+        0,
+        -1,
+        0
+      ]
+    },
+    "id": "c9.poly.add_sub.0006",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = -8x^3 + 8x^2 + 7x - 2 and q(x) = 7x^3 - 5x^2 - 8.",
+    "answer": "-x^3 + 3x^2 + 7x - 10",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = -x^3 + 3x^2 + 7x - 10.",
+    "wrong_options": [
+      {
+        "text": "-15x^3 + 13x^2 + 7x + 6",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "-x^3 + 3x^2 + 7x + 10",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "-x^3 + 7x - 10",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        -8,
+        8,
+        7,
+        -2
+      ],
+      "q": [
+        7,
+        -5,
+        0,
+        -8
+      ],
+      "answer_coeffs": [
+        -1,
+        3,
+        7,
+        -10
+      ]
+    },
+    "id": "c9.poly.add_sub.0007",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = -x^4 + x^3 + 5x^2 + 6x + 6 and q(x) = 6x^3 - 2x^2 + 8x - 8.",
+    "answer": "-x^4 + 7x^3 + 3x^2 + 14x - 2",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = -x^4 + 7x^3 + 3x^2 + 14x - 2.",
+    "wrong_options": [
+      {
+        "text": "-x^4 - 5x^3 + 7x^2 - 2x + 14",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "-x^4 + 7x^3 + 3x^2 + 14x + 2",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "-x^4 + 3x^2 + 14x - 2",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        -1,
+        1,
+        5,
+        6,
+        6
+      ],
+      "q": [
+        6,
+        -2,
+        8,
+        -8
+      ],
+      "answer_coeffs": [
+        -1,
+        7,
+        3,
+        14,
+        -2
+      ]
+    },
+    "id": "c9.poly.add_sub.0008",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = 9x^3 + 6x^2 - x - 8 and q(x) = -7x^3 - 5x^2 - 8x + 7.",
+    "answer": "2x^3 + x^2 - 9x - 1",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = 2x^3 + x^2 - 9x - 1.",
+    "wrong_options": [
+      {
+        "text": "16x^3 + 11x^2 + 7x - 15",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "2x^3 + x^2 - 9x + 1",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "2x^3 - 9x - 1",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        9,
+        6,
+        -1,
+        -8
+      ],
+      "q": [
+        -7,
+        -5,
+        -8,
+        7
+      ],
+      "answer_coeffs": [
+        2,
+        1,
+        -9,
+        -1
+      ]
+    },
+    "id": "c9.poly.add_sub.0009",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find p(x) + q(x), where p(x) = 5x^4 + 2x^3 - 2x^2 + 7x and q(x) = -6x^3 - 4x^2 - 4x + 1.",
+    "answer": "5x^4 - 4x^3 - 6x^2 + 3x + 1",
+    "hints": [
+      "Add only like terms: same power of x with same power of x.",
+      "Line up the terms by their power of x.",
+      "Check your signs on every term."
+    ],
+    "solution": "p(x) + q(x) = 5x^4 - 4x^3 - 6x^2 + 3x + 1.",
+    "wrong_options": [
+      {
+        "text": "5x^4 + 8x^3 + 2x^2 + 11x - 1",
+        "misconception": "subtracted_instead_of_added"
+      },
+      {
+        "text": "5x^4 - 4x^3 - 6x^2 + 3x - 1",
+        "misconception": "sign_slip_on_last_term"
+      },
+      {
+        "text": "5x^4 - 6x^2 + 3x + 1",
+        "misconception": "dropped_a_term"
+      }
+    ],
+    "check": {
+      "kind": "poly_op",
+      "op": "add",
+      "p": [
+        5,
+        2,
+        -2,
+        7,
+        0
+      ],
+      "q": [
+        -6,
+        -4,
+        -4,
+        1
+      ],
+      "answer_coeffs": [
+        5,
+        -4,
+        -6,
+        3,
+        1
+      ]
+    },
+    "id": "c9.poly.add_sub.0010",
+    "concept_id": "c9.poly.add_sub",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

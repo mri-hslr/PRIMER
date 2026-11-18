@@ -1,0 +1,474 @@
+[
+  {
+    "question": "Factorise completely: -16x + 8",
+    "answer": "8(-2x + 1)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 8. Dividing each term by it gives 8(-2x + 1).",
+    "wrong_options": [
+      {
+        "text": "2(-8x + 4)",
+        "misconception": "did_not_take_out_greatest_number"
+      },
+      {
+        "text": "8(-2x - 1)",
+        "misconception": "wrong_sign_inside_bracket"
+      },
+      {
+        "text": "8(-2x + 8)",
+        "misconception": "divided_only_the_first_term"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        -16,
+        8
+      ],
+      "factors": [
+        [
+          8
+        ],
+        [
+          -2,
+          1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0001",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 24x - 8",
+    "answer": "8(3x - 1)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 8. Dividing each term by it gives 8(3x - 1).",
+    "wrong_options": [
+      {
+        "text": "2(12x - 4)",
+        "misconception": "did_not_take_out_greatest_number"
+      },
+      {
+        "text": "8(3x + 1)",
+        "misconception": "wrong_sign_inside_bracket"
+      },
+      {
+        "text": "8(3x - 8)",
+        "misconception": "divided_only_the_first_term"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        24,
+        -8
+      ],
+      "factors": [
+        [
+          8
+        ],
+        [
+          3,
+          -1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0002",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 32x - 40",
+    "answer": "8(4x - 5)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 8. Dividing each term by it gives 8(4x - 5).",
+    "wrong_options": [
+      {
+        "text": "2(16x - 20)",
+        "misconception": "did_not_take_out_greatest_number"
+      },
+      {
+        "text": "8(4x + 5)",
+        "misconception": "wrong_sign_inside_bracket"
+      },
+      {
+        "text": "8(4x - 40)",
+        "misconception": "divided_only_the_first_term"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        32,
+        -40
+      ],
+      "factors": [
+        [
+          8
+        ],
+        [
+          4,
+          -5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0003",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 3x^2 - 12x",
+    "answer": "3x(x - 4)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 3x. Dividing each term by it gives 3x(x - 4).",
+    "wrong_options": [
+      {
+        "text": "3(x^2 - 4x)",
+        "misconception": "took_out_only_the_number"
+      },
+      {
+        "text": "x(3x - 12)",
+        "misconception": "took_out_only_x"
+      },
+      {
+        "text": "3x(x + 4)",
+        "misconception": "wrong_sign_inside_bracket"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        3,
+        -12,
+        0
+      ],
+      "factors": [
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          -4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0004",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: -30x^2 - 25x - 15",
+    "answer": "5(-6x^2 - 5x - 3)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 5. Dividing each term by it gives 5(-6x^2 - 5x - 3).",
+    "wrong_options": [
+      {
+        "text": "5(-6x^2 - 5x + 3)",
+        "misconception": "wrong_sign_inside_bracket"
+      },
+      {
+        "text": "5(-6x^2 - 25x - 15)",
+        "misconception": "divided_only_the_first_term"
+      },
+      {
+        "text": "5(-6x^2 - 5x - 15)",
+        "misconception": "forgot_to_divide_last_term"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        -30,
+        -25,
+        -15
+      ],
+      "factors": [
+        [
+          5
+        ],
+        [
+          -6,
+          -5,
+          -3
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0005",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 25x^2 + 15x",
+    "answer": "5x(5x + 3)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 5x. Dividing each term by it gives 5x(5x + 3).",
+    "wrong_options": [
+      {
+        "text": "5(5x^2 + 3x)",
+        "misconception": "took_out_only_the_number"
+      },
+      {
+        "text": "x(25x + 15)",
+        "misconception": "took_out_only_x"
+      },
+      {
+        "text": "5x(5x - 3)",
+        "misconception": "wrong_sign_inside_bracket"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        25,
+        15,
+        0
+      ],
+      "factors": [
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0006",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: -6x^2 - 18x + 9",
+    "answer": "3(-2x^2 - 6x + 3)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 3. Dividing each term by it gives 3(-2x^2 - 6x + 3).",
+    "wrong_options": [
+      {
+        "text": "3(-2x^2 - 6x - 3)",
+        "misconception": "wrong_sign_inside_bracket"
+      },
+      {
+        "text": "3(-2x^2 - 18x + 9)",
+        "misconception": "divided_only_the_first_term"
+      },
+      {
+        "text": "3(-2x^2 - 6x + 9)",
+        "misconception": "forgot_to_divide_last_term"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        -6,
+        -18,
+        9
+      ],
+      "factors": [
+        [
+          3
+        ],
+        [
+          -2,
+          -6,
+          3
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0007",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: -9x^3 + 45x^2 + 45x",
+    "answer": "9x(-x^2 + 5x + 5)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 9x. Dividing each term by it gives 9x(-x^2 + 5x + 5).",
+    "wrong_options": [
+      {
+        "text": "9(-x^3 + 5x^2 + 5x)",
+        "misconception": "took_out_only_the_number"
+      },
+      {
+        "text": "x(-9x^2 + 45x + 45)",
+        "misconception": "took_out_only_x"
+      },
+      {
+        "text": "3x(-3x^2 + 15x + 15)",
+        "misconception": "did_not_take_out_greatest_number"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        -9,
+        45,
+        45,
+        0
+      ],
+      "factors": [
+        [
+          9,
+          0
+        ],
+        [
+          -1,
+          5,
+          5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0008",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 27x^4 - 18x^3 + 36x^2",
+    "answer": "9x^2(3x^2 - 2x + 4)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 9x^2. Dividing each term by it gives 9x^2(3x^2 - 2x + 4).",
+    "wrong_options": [
+      {
+        "text": "9(3x^4 - 2x^3 + 4x^2)",
+        "misconception": "took_out_only_the_number"
+      },
+      {
+        "text": "x^2(27x^2 - 18x + 36)",
+        "misconception": "took_out_only_x"
+      },
+      {
+        "text": "3x^2(9x^2 - 6x + 12)",
+        "misconception": "did_not_take_out_greatest_number"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        27,
+        -18,
+        36,
+        0,
+        0
+      ],
+      "factors": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          3,
+          -2,
+          4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0009",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 4x^3 + 12x^2 - 10x",
+    "answer": "2x(2x^2 + 6x - 5)",
+    "hints": [
+      "Find the greatest common factor of the numbers.",
+      "Also look for the lowest power of x that every term has.",
+      "Write the common factor outside and divide each term by it."
+    ],
+    "solution": "The common factor is 2x. Dividing each term by it gives 2x(2x^2 + 6x - 5).",
+    "wrong_options": [
+      {
+        "text": "2(2x^3 + 6x^2 - 5x)",
+        "misconception": "took_out_only_the_number"
+      },
+      {
+        "text": "x(4x^2 + 12x - 10)",
+        "misconception": "took_out_only_x"
+      },
+      {
+        "text": "2x(2x^2 + 6x + 5)",
+        "misconception": "wrong_sign_inside_bracket"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        4,
+        12,
+        -10,
+        0
+      ],
+      "factors": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6,
+          -5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_common.0010",
+    "concept_id": "c9.poly.factor_common",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

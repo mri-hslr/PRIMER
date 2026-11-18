@@ -1,0 +1,382 @@
+[
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "5x^2 - 6x + 3",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "5x^2 - 6x + 3 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "7/x + 2",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "7\u221ax + 2",
+        "misconception": "variable_under_root"
+      },
+      {
+        "text": "x^(-3) + 2",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "5x^2 - 6x + 3",
+      "wrong": [
+        "7/x + 2",
+        "7\u221ax + 2",
+        "x^(-3) + 2"
+      ]
+    },
+    "id": "c9.poly.intro.0001",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "-4x^2 + 8x + 4",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "-4x^2 + 8x + 4 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "4/x + 4",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "4\u221ax + 4",
+        "misconception": "variable_under_root"
+      },
+      {
+        "text": "x^(-4) + 4",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "-4x^2 + 8x + 4",
+      "wrong": [
+        "4/x + 4",
+        "4\u221ax + 4",
+        "x^(-4) + 4"
+      ]
+    },
+    "id": "c9.poly.intro.0002",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "-2x^2 + 2x + 6",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "-2x^2 + 2x + 6 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "5/x + 6",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "5\u221ax + 6",
+        "misconception": "variable_under_root"
+      },
+      {
+        "text": "x^(-2) + 6",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "-2x^2 + 2x + 6",
+      "wrong": [
+        "5/x + 6",
+        "5\u221ax + 6",
+        "x^(-2) + 6"
+      ]
+    },
+    "id": "c9.poly.intro.0003",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "6x^3 - 4x^2 - 8x + 6",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "6x^3 - 4x^2 - 8x + 6 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "4\u221ax + 8",
+        "misconception": "variable_under_root"
+      },
+      {
+        "text": "4/x + 8",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^(-4) + 8",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "6x^3 - 4x^2 - 8x + 6",
+      "wrong": [
+        "4\u221ax + 8",
+        "4/x + 8",
+        "x^(-4) + 8"
+      ]
+    },
+    "id": "c9.poly.intro.0004",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "-9x^3 + 8x^2 + 5x - 3",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "-9x^3 + 8x^2 + 5x - 3 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "x^(-3) + 2",
+        "misconception": "negative_exponent"
+      },
+      {
+        "text": "4/x + 2",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^(1/3) + 4",
+        "misconception": "fractional_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "-9x^3 + 8x^2 + 5x - 3",
+      "wrong": [
+        "x^(-3) + 2",
+        "4/x + 2",
+        "x^(1/3) + 4"
+      ]
+    },
+    "id": "c9.poly.intro.0005",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "-9x^3 + x^2 - 9x - 1",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "-9x^3 + x^2 - 9x - 1 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "x^(-4) + 9",
+        "misconception": "negative_exponent"
+      },
+      {
+        "text": "6\u221ax + 9",
+        "misconception": "variable_under_root"
+      },
+      {
+        "text": "x^(1/4) + 6",
+        "misconception": "fractional_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "-9x^3 + x^2 - 9x - 1",
+      "wrong": [
+        "x^(-4) + 9",
+        "6\u221ax + 9",
+        "x^(1/4) + 6"
+      ]
+    },
+    "id": "c9.poly.intro.0006",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "4x^3 + x^2 - 2x - 2",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "4x^3 + x^2 - 2x - 2 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "7/x + 8",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^(1/2) + 7",
+        "misconception": "fractional_exponent"
+      },
+      {
+        "text": "7\u221ax + 8",
+        "misconception": "variable_under_root"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "4x^3 + x^2 - 2x - 2",
+      "wrong": [
+        "7/x + 8",
+        "x^(1/2) + 7",
+        "7\u221ax + 8"
+      ]
+    },
+    "id": "c9.poly.intro.0007",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "3x^4 + 6x^3 - x^2 + 6x + 1",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "3x^4 + 6x^3 - x^2 + 6x + 1 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "2x^3 + 1x + 1/x",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^4 - 2x^(1/2) + 1",
+        "misconception": "fractional_exponent"
+      },
+      {
+        "text": "2x^2 + x^(-1) + 1",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "3x^4 + 6x^3 - x^2 + 6x + 1",
+      "wrong": [
+        "2x^3 + 1x + 1/x",
+        "x^4 - 2x^(1/2) + 1",
+        "2x^2 + x^(-1) + 1"
+      ]
+    },
+    "id": "c9.poly.intro.0008",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "6x^4 - 7x^3 - 2x^2 - 9",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "6x^4 - 7x^3 - 2x^2 - 9 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "7x^3 + 3x + 1/x",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^4 - 7x^(1/2) + 3",
+        "misconception": "fractional_exponent"
+      },
+      {
+        "text": "7x^2 + x^(-1) + 3",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "6x^4 - 7x^3 - 2x^2 - 9",
+      "wrong": [
+        "7x^3 + 3x + 1/x",
+        "x^4 - 7x^(1/2) + 3",
+        "7x^2 + x^(-1) + 3"
+      ]
+    },
+    "id": "c9.poly.intro.0009",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of the following is a polynomial in x?",
+    "answer": "-5x^4 + 7x^3 + x^2 + 2x + 1",
+    "hints": [
+      "A polynomial can only have whole-number powers of x: 0, 1, 2, 3, ...",
+      "Look for x in a denominator, under a root, or with a negative or fractional power.",
+      "Pick the expression where none of these appear."
+    ],
+    "solution": "-5x^4 + 7x^3 + x^2 + 2x + 1 has only whole-number powers of x, so it is a polynomial. The other options contain x in a denominator, under a root, or with a negative or fractional power.",
+    "wrong_options": [
+      {
+        "text": "6x^3 + 8x + 1/x",
+        "misconception": "variable_in_denominator"
+      },
+      {
+        "text": "x^4 - 6x^(1/2) + 8",
+        "misconception": "fractional_exponent"
+      },
+      {
+        "text": "6x^2 + x^(-1) + 8",
+        "misconception": "negative_exponent"
+      }
+    ],
+    "check": {
+      "kind": "is_polynomial",
+      "correct": "-5x^4 + 7x^3 + x^2 + 2x + 1",
+      "wrong": [
+        "6x^3 + 8x + 1/x",
+        "x^4 - 6x^(1/2) + 8",
+        "6x^2 + x^(-1) + 8"
+      ]
+    },
+    "id": "c9.poly.intro.0010",
+    "concept_id": "c9.poly.intro",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]
