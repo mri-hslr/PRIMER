@@ -1,0 +1,19 @@
+@import "./tokens.css";
+
+:root {
+  font-family: var(--font-body);
+  color: var(--day);
+  background: var(--night);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: auto; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--night); }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+#root { min-height: 100vh; }

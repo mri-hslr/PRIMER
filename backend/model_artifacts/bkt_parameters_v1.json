@@ -1,0 +1,18 @@
+{
+  "model_version": "primer-assistments-bkt-mle-v1",
+  "global": {
+    "L0": 0.7310555051456016,
+    "T": 0.05631278115221382,
+    "G": 0.27415996596787057,
+    "S": 0.21036818041726274
+  },
+  "kc_l0": {},
+  "metadata": {
+    "description": "Experimental maximum-likelihood estimates from an Assistments-like dataset.",
+    "training_interactions": 209716,
+    "held_out_interactions": 53396,
+    "global_test_nll": 0.5892255222,
+    "kc_specific_test_nll": 0.5843568164,
+    "kc_specific_relative_test_nll_improvement": 0.008263
+  }
+}

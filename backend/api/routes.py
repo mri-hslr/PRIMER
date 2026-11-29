@@ -1,283 +1,262 @@
 from __future__ import annotations
-import sympy as sp
-from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
-from flask import Blueprint, jsonify, request
-from werkzeug.security import generate_password_hash, check_password_hash
 
-from config import P_G, P_S, GROQ_MODEL
-from core.data import load_interactions
-from core.bkt import predict_correct
-from core.state import (
-    get_current_mastery,
-    update_current_mastery,
-    record_answer,
-    recent_responses,
-    reset_state,
-)
-from core.policy import choose_action, is_mastered, next_skill
-from core.questions import get_current_question, set_current_question, reset_questions, local_question
-from core.llm import ask_llm_for_feedback_and_question, fallback_response, client
-from core.db import get_pool
-from core.auth import generate_token, require_auth
-from psycopg.rows import dict_row
+import logging
+import re
+from uuid import UUID
+
+from flask import Blueprint, jsonify, request
+from psycopg import Error as PsycopgError
+from psycopg.errors import UniqueViolation
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from core.answer_service import submit_answer
+from core.auth import generate_token, require_auth, validate_jwt_config
+from core.learning import get_learning_map, get_or_create_suggested_assignment, get_progress
+from core.repository import create_student_user, get_user_by_email
+from core.llm import GROQ_MODEL, client as tutor_client
 
 api_bp = Blueprint("api", __name__)
 
-def is_math_equivalent(ans1, ans2):
-    """Checks algebraic equivalence handling spacing, commutative properties, and unicode."""
-    clean1 = str(ans1).replace("−", "-").replace(" ", "").lower()
-    clean2 = str(ans2).replace("−", "-").replace(" ", "").lower()
 
-    if clean1 == clean2:
-        return True
-        
-    try:
-        transformations = standard_transformations + (implicit_multiplication_application,)
-        expr1 = parse_expr(clean1, transformations=transformations)
-        expr2 = parse_expr(clean2, transformations=transformations)
-        return sp.simplify(expr1 - expr2) == 0
-    except Exception:
-        return False
+def _error(code: str, message: str, status: int):
+    return jsonify({"error": {"code": code, "message": message}}), status
+
+
+def _public_user(user: dict) -> dict:
+    return {
+        "id": int(user["id"]),
+        "email": user["email"],
+        "display_name": user["display_name"],
+        "role": user["role"],
+    }
+
+
+def _auth_response(user: dict, status: int = 200):
+    return jsonify({"token": generate_token(user["id"], user["role"]), "user": _public_user(user)}), status
+
 
 @api_bp.post("/api/register")
 def register():
-    data = request.get_json()
-    # Frontend sends 'username', but our DB uses 'email'
-    email = data.get("username") 
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _error("INVALID_REQUEST", "A JSON request body is required.", 400)
+    # Keep username as a compatibility alias for existing clients.
+    email = data.get("email", data.get("username"))
     password = data.get("password")
-    role = data.get("role", "student")
-
-    if not email or not password:
-        return jsonify({"error": "Username/Email and password required"}), 400
-
-    hashed_pw = generate_password_hash(password)
-    # Generate a display_name since it is NOT NULL in your schema
-    display_name = email.split('@')[0] if '@' in email else email
-    
+    display_name = data.get("display_name")
+    if not isinstance(email, str) or not isinstance(password, str):
+        return _error("INVALID_REQUEST", "Email and password are required.", 400)
+    email = email.strip().lower()
+    if len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        return _error("INVALID_EMAIL", "Enter a valid email address.", 400)
+    if not 8 <= len(password) <= 1024:
+        return _error("INVALID_PASSWORD", "Password must be between 8 and 1024 characters.", 400)
+    if display_name is None:
+        display_name = email.split("@", 1)[0]
+    if not isinstance(display_name, str) or not display_name.strip() or len(display_name.strip()) > 80:
+        return _error("INVALID_DISPLAY_NAME", "Display name must be between 1 and 80 characters.", 400)
     try:
-        with get_pool().connection() as conn:
-            with conn.cursor(row_factory=dict_row) as cur:
-                cur.execute(
-                    "INSERT INTO users (email, display_name, password_hash, role) VALUES (%s, %s, %s, %s) RETURNING id",
-                    (email, display_name, hashed_pw, role)
-                )
-                new_user = cur.fetchone()
-            conn.commit()
-        return jsonify({"message": "User created successfully", "user_id": new_user["id"]}), 201
-    except Exception as e:
-        print(f"Registration error: {e}")
-        return jsonify({"error": "Account with this name/email might already exist"}), 400
+        validate_jwt_config()
+        user = create_student_user(email, display_name.strip(), generate_password_hash(password))
+        return _auth_response(user, 201)
+    except UniqueViolation:
+        return _error("EMAIL_ALREADY_EXISTS", "An account with this email already exists.", 409)
+    except RuntimeError:
+        logging.exception("Registration configuration failure")
+        return _error("SERVICE_UNAVAILABLE", "Registration is temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Registration failed")
+        return _error("INTERNAL_ERROR", "Unable to create the account.", 500)
+
 
 @api_bp.post("/api/login")
 def login():
-    data = request.get_json()
-    email = data.get("username")
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _error("INVALID_REQUEST", "A JSON request body is required.", 400)
+    email = data.get("email", data.get("username"))
     password = data.get("password")
+    if not isinstance(email, str) or not isinstance(password, str):
+        return _error("INVALID_CREDENTIALS", "Email or password is incorrect.", 401)
+    email = email.strip().lower()
+    if not email or len(email) > 254 or not password or len(password) > 1024:
+        return _error("INVALID_CREDENTIALS", "Email or password is incorrect.", 401)
+    try:
+        validate_jwt_config()
+        user = get_user_by_email(email)
+    except Exception:
+        logging.exception("Login lookup failed")
+        return _error("SERVICE_UNAVAILABLE", "Login is temporarily unavailable.", 503)
+    if not user or not user["is_active"] or not check_password_hash(user["password_hash"], password):
+        return _error("INVALID_CREDENTIALS", "Email or password is incorrect.", 401)
+    return _auth_response(user)
 
-    with get_pool().connection() as conn:
-        with conn.cursor(row_factory=dict_row) as cur:
-            # Query against the 'email' column
-            cur.execute("SELECT id, password_hash, role FROM users WHERE email = %s", (email,))
-            user = cur.fetchone()
 
-    if user and check_password_hash(user["password_hash"], password):
-        token = generate_token(user["id"], user["role"])
-        return jsonify({"token": token, "user_id": user["id"], "role": user["role"]})
-    
-    return jsonify({"error": "Invalid credentials"}), 401
-@api_bp.get("/api/students")
-def students():
-    ids = sorted({row["student_id"] for row in load_interactions()})
-    return jsonify(ids)
-
-@api_bp.get("/api/state")
+@api_bp.get("/api/me")
 @require_auth
-def state(current_user_id):
-    student_id = str(current_user_id)
-    skill = request.args.get("skill", "poly.division.addition_subtraction")
+def me(user):
+    return jsonify({"user": _public_user(user)})
 
-    mastery = get_current_mastery(student_id, skill)
-    recent = recent_responses(student_id, skill)
 
-    action, difficulty = choose_action(mastery, recent)
-    question = get_current_question(student_id, skill, difficulty)
+@api_bp.get("/api/assignments/active")
+@require_auth(roles=("student",))
+def active_assignment(user):
+    try:
+        preferred_concept = request.args.get("concept_id")
+        if preferred_concept is not None and (not preferred_concept.strip() or len(preferred_concept) > 120):
+            return _error("INVALID_CONCEPT", "The selected concept identifier is invalid.", 400)
+        assignment = get_or_create_suggested_assignment(user["id"], preferred_concept)
+        return jsonify({"assignment": assignment})
+    except LookupError:
+        return _error("NO_ELIGIBLE_ASSIGNMENT", "No eligible questions are currently available.", 404)
+    except (PsycopgError, RuntimeError):
+        logging.exception("Active assignment lookup failed")
+        return _error("SERVICE_UNAVAILABLE", "Assignments are temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Active assignment lookup failed")
+        return _error("INTERNAL_ERROR", "Unable to load an assignment.", 500)
 
-    return jsonify({
-        "student_id": student_id,
-        "skill": skill,
-        "mastery": round(mastery, 4),
-        "predicted_p_correct": round(predict_correct(mastery, P_G, P_S), 4),
-        "action": action,
-        "difficulty": difficulty,
-        "question": question["question"],
-        "correct_answer": question["answer"],
-        "history_length": len(recent),
-        "llm_configured": client is not None,
-    })
 
-@api_bp.post("/api/answer")
-@require_auth
-def answer(current_user_id):
-    payload = request.get_json(silent=True) or {}
-
-    student_id = str(current_user_id)
-    skill = payload.get("skill", "poly.division.addition_subtraction")
-    current_question = str(payload.get("question", "")).strip()
-    student_answer = str(payload.get("answer", "")).strip()
-    correct_answer = str(payload.get("correct_answer", "")).strip()
-
-    if not student_answer:
-        return jsonify({"error": "Please enter an answer."}), 400
-
-    was_correct = int(is_math_equivalent(student_answer, correct_answer))
-
-    mastery_before, mastery_after = update_current_mastery(student_id, skill, was_correct)
-
-    record_answer(student_id, skill, {
-        "question": current_question,
-        "student_answer": student_answer,
-        "correct_answer": correct_answer,
-        "correct": was_correct,
-        "mastery_before": mastery_before,
-        "mastery_after": mastery_after,
-    })
-
-    recent = recent_responses(student_id, skill)
-    action, difficulty = choose_action(mastery_after, recent)
-    mastered = is_mastered(mastery_after, recent)
-
-    llm_result, llm_error = ask_llm_for_feedback_and_question(
-        student_id=student_id,
-        skill=skill,
-        current_question=current_question,
-        student_answer=student_answer,
-        correct_answer=correct_answer,
-        was_correct=bool(was_correct),
-        mastery_before=mastery_before,
-        mastery_after=mastery_after,
-        action=action,
-        difficulty=difficulty,
-    )
-
-    llm_used = llm_result is not None
-
-    if llm_result is None:
-        llm_result = fallback_response(
-            student_id=student_id,
-            skill=skill,
-            current_question=current_question,
-            student_answer=student_answer,
-            correct_answer=correct_answer,
-            was_correct=bool(was_correct),
-            mastery_after=mastery_after,
-            action=action,
-            difficulty=difficulty,
+@api_bp.post("/api/assignments/<assignment_id>/answer")
+@require_auth(roles=("student",))
+def answer_assignment(user, assignment_id: str):
+    try:
+        assignment_id = str(UUID(assignment_id))
+    except (ValueError, AttributeError):
+        return _error("INVALID_ASSIGNMENT_ID", "The assignment identifier is invalid.", 400)
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _error("INVALID_REQUEST", "A JSON request body is required.", 400)
+    forbidden = {"correct", "correct_answer", "question", "question_id", "mastery", "role", "check_payload"}
+    if forbidden.intersection(data):
+        return _error("CLIENT_AUTHORITY_FORBIDDEN", "Grading and learner state are determined by the server.", 400)
+    answer_text = data.get("answer")
+    if not isinstance(answer_text, str) or not answer_text.strip() or len(answer_text) > 4096:
+        return _error("INVALID_ANSWER", "Answer must contain between 1 and 4096 characters.", 400)
+    response_time_ms = data.get("response_time_ms")
+    hints_used = data.get("hints_used", 0)
+    if response_time_ms is not None and (
+        isinstance(response_time_ms, bool) or not isinstance(response_time_ms, int)
+        or not 0 <= response_time_ms <= 86_400_000
+    ):
+        return _error("INVALID_TELEMETRY", "response_time_ms must be between 0 and 86400000.", 400)
+    if isinstance(hints_used, bool) or not isinstance(hints_used, int) or not 0 <= hints_used <= 20:
+        return _error("INVALID_TELEMETRY", "hints_used must be between 0 and 20.", 400)
+    try:
+        result = submit_answer(
+            user_id=int(user["id"]),
+            assignment_id=assignment_id,
+            student_answer=answer_text,
+            response_time_ms=response_time_ms,
+            hints_used=hints_used,
         )
+        return jsonify({"result": {
+            "interaction_id": result["interaction_id"],
+            "assignment_id": result["assignment_id"],
+            "concept_id": result["concept_id"],
+            "correct": result["correct"],
+            "estimated_understanding_before": result["mastery_before"],
+            "estimated_understanding_after": result["mastery_after"],
+            "predicted_probability_correct": result["predicted_p_correct"],
+            "action": result["action"],
+            "next_difficulty": result["next_difficulty"],
+        }})
+    except LookupError:
+        return _error("ASSIGNMENT_UNAVAILABLE", "The assignment is unavailable or has already been answered.", 404)
+    except ValueError:
+        logging.exception("Answer service rejected stored assignment data")
+        return _error("ASSIGNMENT_INVALID", "This assignment cannot be graded.", 422)
+    except (PsycopgError, RuntimeError):
+        logging.exception("Answer submission failed")
+        return _error("SERVICE_UNAVAILABLE", "Answer submission is temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Answer submission failed")
+        return _error("INTERNAL_ERROR", "Unable to submit this answer.", 500)
 
-    next_q = local_question(student_id, skill, difficulty)
-    
-    set_current_question(student_id, skill, {
-        "question": next_q["question"],
-        "answer": next_q["answer"],
-        "skill": skill,
-        "difficulty": difficulty,
-    })
 
-    return jsonify({
-        "correct": bool(was_correct),
-        "mastery_before": round(mastery_before, 4),
-        "mastery_after": round(mastery_after, 4),
-        "predicted_p_correct_next": round(predict_correct(mastery_after, P_G, P_S), 4),
-        "action": action,
-        "difficulty": difficulty,
-        "feedback": llm_result["feedback"],
-        "next_question": next_q["question"],
-        "next_answer": next_q["answer"],
-        "next_skill": next_skill(skill) if mastered else None,
-        "mastered": mastered,
-        "llm_used": llm_used,
-        "llm_error": llm_error,
-        "history_length": len(recent),
-    })
+@api_bp.get("/api/learning-map")
+@require_auth(roles=("student",))
+def learning_map(user):
+    try:
+        return jsonify({"concepts": get_learning_map(user["id"])})
+    except (PsycopgError, RuntimeError):
+        logging.exception("Learning map lookup failed")
+        return _error("SERVICE_UNAVAILABLE", "The learning map is temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Learning map lookup failed")
+        return _error("INTERNAL_ERROR", "Unable to load the learning map.", 500)
+
+
+@api_bp.get("/api/progress")
+@require_auth(roles=("student",))
+def progress(user):
+    raw_limit = request.args.get("limit", "10")
+    try:
+        limit = int(raw_limit)
+        if not 1 <= limit <= 50:
+            raise ValueError
+    except ValueError:
+        return _error("INVALID_LIMIT", "limit must be an integer between 1 and 50.", 400)
+    try:
+        return jsonify(get_progress(user["id"], limit))
+    except (PsycopgError, RuntimeError):
+        logging.exception("Progress lookup failed")
+        return _error("SERVICE_UNAVAILABLE", "Progress is temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Progress lookup failed")
+        return _error("INTERNAL_ERROR", "Unable to load progress.", 500)
+
 
 @api_bp.post("/api/chat")
-@require_auth
-def chat(current_user_id):
-    payload = request.get_json(silent=True) or {}
-
-    student_id = str(current_user_id)
-    skill = payload.get("skill", "poly.division.addition_subtraction")
-    message = str(payload.get("message", "")).strip()
-
-    if not message:
-        return jsonify({"error": "message is required"}), 400
-
-    mastery = get_current_mastery(student_id, skill)
-    recent = recent_responses(student_id, skill)
-    action, difficulty = choose_action(mastery, recent)
-
-    if client is None:
-        return jsonify({
-            "reply": (
-                "The LLM is not configured. "
-                f"Current estimated {skill} mastery is {mastery:.0%}. "
-                f"The adaptive action is {action}."
-            ),
-            "mastery": round(mastery, 4),
-            "action": action,
-            "difficulty": difficulty,
-            "llm_used": False,
-            "llm_error": "LLM_NOT_CONFIGURED",
-        })
-
-    instructions = f"""
-You are the conversational layer of an adaptive tutor.
-
-Application-controlled learner state:
-skill = {skill}
-mastery = {mastery:.2f}
-adaptive action = {action}
-difficulty = {difficulty}
-
-Answer the learner's message simply and supportively.
-Do not invent or change the mastery value.
-"""
-
+@require_auth(roles=("student",))
+def tutor_chat(user):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _error("INVALID_REQUEST", "A JSON request body is required.", 400)
+    message = data.get("message")
+    concept_id = data.get("concept_id")
+    if not isinstance(message, str) or not message.strip() or len(message) > 4000:
+        return _error("INVALID_MESSAGE", "Message must contain between 1 and 4000 characters.", 400)
+    if concept_id is not None and not isinstance(concept_id, str):
+        return _error("INVALID_CONCEPT", "concept_id must be a string.", 400)
+    if tutor_client is None:
+        return _error("TUTOR_UNAVAILABLE", "The tutor service is not configured right now.", 503)
     try:
-        response = client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[
-                {"role": "system", "content": instructions},
-                {"role": "user", "content": message},
-            ],
+        concepts = get_learning_map(user["id"])
+        context = None
+        if concept_id:
+            context = next((item for item in concepts if item["concept_id"] == concept_id), None)
+            if context is None:
+                return _error("CONCEPT_NOT_FOUND", "That concept is not available in your learning map.", 404)
+        system_prompt = (
+            "You are PRIMER, a supportive learning companion. Help the learner reason; "
+            "offer hints and explanations, and do not claim to grade answers or change "
+            "mastery. The backend owns grading and learner estimates. Keep responses "
+            "clear, encouraging, and age-appropriate."
         )
+        if context:
+            system_prompt += (
+                f" The learner is asking about {context['name']}: {context['description'] or ''}."
+                f" The backend currently labels understanding as {context['status']}"
+                + (f" with an estimate of {context['estimated_understanding']:.2f}." if context["estimated_understanding"] is not None else ".")
+            )
+        response = tutor_client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": message.strip()}],
+        )
+        reply = response.choices[0].message.content
+        if not isinstance(reply, str) or not reply.strip():
+            return _error("TUTOR_UNAVAILABLE", "The tutor could not create a response. Try again.", 503)
+        return jsonify({"reply": reply.strip(), "concept_id": concept_id})
+    except Exception:
+        logging.exception("Tutor response generation failed")
+        return _error("TUTOR_UNAVAILABLE", "The tutor could not respond right now. Try again.", 503)
 
-        return jsonify({
-            "reply": response.choices[0].message.content,
-            "mastery": round(mastery, 4),
-            "action": action,
-            "difficulty": difficulty,
-            "llm_used": True,
-            "llm_error": None,
-        })
 
-    except Exception as exc:
-        return jsonify({
-            "reply": (
-                "The LLM request failed, but the learner model is still "
-                f"working. Current estimated {skill} mastery is {mastery:.0%} "
-                f"and the adaptive action is {action}."
-            ),
-            "mastery": round(mastery, 4),
-            "action": action,
-            "difficulty": difficulty,
-            "llm_used": False,
-            "llm_error": type(exc).__name__,
-        })
-
-@api_bp.post("/api/reset")
-@require_auth
-def reset(current_user_id):
-    reset_state()
-    reset_questions()
-    return jsonify({"status": "reset"})
+# Explicitly retire routes that exposed or trusted private grading data.
+@api_bp.route("/api/state", methods=["GET"])
+@api_bp.route("/api/answer", methods=["POST"])
+@api_bp.route("/api/reset", methods=["POST"])
+@api_bp.route("/api/students", methods=["GET"])
+def retired_legacy_endpoint():
+    return _error("GONE", "This endpoint has been retired. Use the authenticated assignment API.", 410)

@@ -1,44 +1,52 @@
--- 003: polynomial_questions becomes the only question bank
+-- PRIMER migration 003: full polynomial question bank.
+-- JSON question IDs (for example c9.poly.add_sub.0001) go into external_id.
+-- The UUID id is the database's internal primary key.
 
--- Table already exists in Neon (created manually); this makes the repo able to rebuild it.
 CREATE TABLE IF NOT EXISTS polynomial_questions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    concept_id VARCHAR(255) NOT NULL,
-    prerequisites TEXT[] NOT NULL,
-    difficulty INTEGER NOT NULL,
-    question_type VARCHAR(50) NOT NULL,
-    cognitive_level VARCHAR(50) NOT NULL,
+    external_id TEXT NOT NULL UNIQUE,
+    concept_id TEXT NOT NULL
+        REFERENCES skills(concept_id) ON DELETE RESTRICT,
+    difficulty INTEGER NOT NULL
+        CHECK (difficulty BETWEEN 0 AND 100),
+    question_type TEXT,
+    cognitive_level TEXT,
     question_text TEXT NOT NULL,
     answer TEXT NOT NULL,
-    answer_format VARCHAR(50) NOT NULL,
-    solution_steps JSONB NOT NULL,
-    common_mistakes JSONB NOT NULL,
-    source_type VARCHAR(50) NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    answer_format TEXT,
+    hints JSONB NOT NULL DEFAULT '[]'::jsonb,
+    solution JSONB,
+    solution_steps JSONB,
+    common_mistakes JSONB NOT NULL DEFAULT '[]'::jsonb,
+    wrong_options JSONB NOT NULL DEFAULT '[]'::jsonb,
+    check_payload JSONB,
+    source_type TEXT NOT NULL DEFAULT 'bank'
+        CHECK (source_type IN ('bank', 'generated', 'llm', 'imported')),
+    is_probe BOOLEAN NOT NULL DEFAULT FALSE,
+    verified_by_code BOOLEAN NOT NULL DEFAULT FALSE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE INDEX IF NOT EXISTS idx_polyq_concept_difficulty
-  ON polynomial_questions(concept_id, difficulty);
 
--- Remove the old addition/subtraction seed data and the old question bank.
-DELETE FROM bkt_parameters
-  WHERE skill_id IN (SELECT id FROM skills WHERE name IN ('addition', 'subtraction'));
-DELETE FROM skills WHERE name IN ('addition', 'subtraction');
-DROP TABLE IF EXISTS questions;
+CREATE INDEX IF NOT EXISTS polynomial_questions_concept_difficulty_idx
+    ON polynomial_questions (concept_id, difficulty)
+    WHERE is_active = TRUE AND is_probe = FALSE;
 
--- skills.name now holds the concept_id
-INSERT INTO skills (name, sort_order)
-VALUES ('poly.division.addition_subtraction', 1)
-ON CONFLICT (name) DO NOTHING;
+CREATE INDEX IF NOT EXISTS polynomial_questions_concept_probe_idx
+    ON polynomial_questions (concept_id, is_probe, is_active);
 
-INSERT INTO bkt_parameters (skill_id, p_l0, p_t, p_g, p_s, source, is_active)
-SELECT s.id, 0.30, 0.20, 0.20, 0.10, 'manual', TRUE
-FROM skills s
-WHERE s.name = 'poly.division.addition_subtraction'
-  AND NOT EXISTS (SELECT 1 FROM bkt_parameters b WHERE b.skill_id = s.id);
+CREATE INDEX IF NOT EXISTS polynomial_questions_external_id_idx
+    ON polynomial_questions (external_id);
 
--- interactions: numeric difficulty + link to the question that was answered
-ALTER TABLE interactions DROP CONSTRAINT IF EXISTS interactions_difficulty_check;
-ALTER TABLE interactions ALTER COLUMN difficulty TYPE INTEGER USING NULL;
 ALTER TABLE interactions
-  ADD COLUMN IF NOT EXISTS question_id UUID REFERENCES polynomial_questions(id);
-CREATE INDEX IF NOT EXISTS idx_interactions_question ON interactions(question_id);
+    ADD CONSTRAINT interactions_question_id_fkey
+    FOREIGN KEY (question_id)
+    REFERENCES polynomial_questions(id)
+    ON DELETE SET NULL;
+
+CREATE INDEX IF NOT EXISTS interactions_question_id_idx
+    ON interactions (question_id);
+
+-- Keep question_external_id as a historical snapshot so interactions remain
+-- understandable even if a question is later retired from the active bank.

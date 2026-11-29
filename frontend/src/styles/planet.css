@@ -1,0 +1,128 @@
+.planet-experience { position:relative; isolation:isolate; width:100%; height:100svh; min-height:620px; overflow:hidden; color:var(--day); background:var(--night); }
+.planet-scene-wrap { position:absolute; z-index:-1; inset:0; overflow:hidden; }
+.primer-canvas, .primer-canvas canvas { width:100%!important; height:100%!important; touch-action:none; }
+.planet-heading { position:absolute; z-index:10; top:22px; left:28px; display:flex; align-items:center; padding:10px 13px; border:1px solid var(--line); border-radius:999px; color:var(--day); background:var(--night); }
+.planet-wordmark { display:inline-flex; align-items:center; gap:7px; color:var(--day); text-decoration:none; font:720 22px/1 var(--font-display); letter-spacing:-.08em; }
+.planet-wordmark i { width:7px; height:7px; border-radius:50%; background:var(--sun); }
+.planet-frontier { position:absolute; z-index:5; top:88px; left:30px; margin:0; color:var(--day); font-size:16px; }
+.planet-list-toggle { position:absolute; z-index:7; top:82px; right:30px; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 15px; border:1px solid var(--line); border-radius:999px; color:var(--day); background:var(--night); font-size:15px; }
+.planet-list-toggle:hover { border-color:var(--sun); color:var(--sun); }
+.planet-sound-toggle { position:absolute; z-index:7; right:28px; bottom:68px; display:grid; width:42px; height:42px; place-items:center; border:1px solid var(--line); border-radius:50%; color:var(--day); background:var(--night); }
+.planet-sound-toggle[aria-pressed="true"] { border-color:var(--sun); color:var(--sun); }
+.planet-control-hint { position:absolute; z-index:3; bottom:21px; left:26px; color:var(--day-dim); font-size:14px; }
+.planet-experience.is-list-view .planet-control-hint { display:none; }
+.planet-field-note { position:absolute; z-index:6; top:96px; right:4vw; bottom:24px; width:min(390px,31vw); overflow-y:auto; padding:32px 28px; border:1px solid var(--line); border-radius:22px; color:var(--day); background:var(--night-mid); }
+.planet-field-note h1 { margin:0; font:620 clamp(44px,4vw,60px)/.94 var(--font-display); letter-spacing:-.06em; overflow-wrap:anywhere; text-wrap:balance; }
+.planet-biome-name { margin:0 0 15px; color:var(--sun); font-size:15px; }
+.planet-concept-state { margin:15px 0 0; color:var(--day-dim); font-size:15px; }
+.planet-description { color:var(--day-dim); font-size:17px; line-height:1.6; }
+.planet-estimate { display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); color:var(--day-dim); font-size:15px; }
+.planet-estimate strong { color:var(--mint); }
+.planet-connections { margin-top:24px; }
+.planet-connections h2 { margin:0 0 10px; color:var(--day-faint); font-size:15px; font-weight:500; }
+.planet-connections ul { margin:0; padding:0; list-style:none; }
+.planet-connections li button { display:flex; width:100%; min-height:44px; align-items:center; gap:10px; padding:6px 0; border:0; color:var(--day); background:transparent; text-align:left; font-size:16px; }
+.planet-connections li button:hover { color:var(--sun); }
+.river-mark { width:9px; height:9px; border:2px solid var(--sun); border-radius:50%; }
+.planet-primary-action { display:flex; width:100%; min-height:50px; align-items:center; justify-content:space-between; margin-top:24px; padding:0 18px; border-radius:999px; color:var(--night); background:var(--sun); text-decoration:none; font-size:15px; font-weight:650; }
+.planet-primary-action:hover { background:var(--day); }
+.planet-locate, .planet-close-note { min-height:42px; margin-top:12px; padding:0; border:0; color:var(--day-dim); background:transparent; font-size:15px; }
+.planet-locate:hover, .planet-close-note:hover { color:var(--sun); }
+.planet-close-note { position:absolute; top:13px; right:17px; display:grid; width:38px; place-items:center; margin:0; }
+.planet-locked-note { display:flex; align-items:center; gap:9px; color:var(--ember); font-size:15px; }
+.planet-demo-note { position:absolute; right:26px; bottom:19px; z-index:4; display:flex; align-items:center; gap:17px; color:var(--day-faint); font-size:14px; }
+.planet-demo-note a { display:inline-flex; align-items:center; gap:6px; color:var(--sun); text-decoration:none; white-space:nowrap; font-size:15px; }
+.planet-demo-note a:hover { text-decoration:underline; text-underline-offset:4px; }
+.planet-list-view { position:absolute; z-index:2; inset:145px 8vw 80px; overflow-y:auto; padding:0 5vw; background:var(--night); }
+.planet-list-intro > p { margin:0; color:var(--day-dim); font-size:15px; }
+.planet-list-intro h1 { margin:8px 0; font:620 clamp(48px,7vw,82px)/.92 var(--font-display); letter-spacing:-.06em; }
+.planet-list-intro > span { color:var(--day-dim); font-size:16px; }
+.planet-list-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 46px; margin-top:24px; }
+.planet-list-biome h2 { margin:0; padding:0 0 8px; border-bottom:1px solid var(--line); color:var(--sun); font:560 20px/1.2 var(--font-display); }
+.planet-list-item { display:grid; width:100%; grid-template-columns:12px 1fr auto; align-items:center; gap:10px; min-height:55px; padding:6px 0; border:0; border-bottom:1px solid var(--line); color:var(--day); background:transparent; text-align:left; }
+.planet-list-item > span:nth-child(2) { display:grid; gap:4px; }
+.planet-list-item strong { font-size:15px; font-weight:500; }
+.planet-list-item small { color:var(--day-faint); font-size:14px; }
+.planet-list-item:hover strong, .planet-list-item.is-selected strong { color:var(--sun); }
+.planet-list-node { width:8px; height:8px; border-radius:50%; background:var(--day); }
+.tone-available .planet-list-node, .tone-learning .planet-list-node { background:var(--sun); }
+.tone-estimated_strong .planet-list-node { background:var(--mint); }
+.tone-needs_reinforcement .planet-list-node { background:var(--ember); }
+.tone-not_explored .planet-list-node { background:var(--fog); }
+.planet-accessible-list { position:fixed; z-index:90; top:50%; left:0; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.planet-accessible-list:focus-within { top:auto; bottom:20px; left:20px; width:min(420px,calc(100vw - 40px)); height:min(55vh,500px); overflow:auto; padding:16px; clip-path:none; white-space:normal; border:1px solid var(--line); border-radius:18px; background:var(--night-mid); }
+.planet-accessible-list button { display:grid; width:100%; grid-template-columns:35px 1fr; gap:4px 10px; padding:10px 6px; border:0; border-bottom:1px solid var(--line); color:var(--day); background:transparent; text-align:left; }
+.planet-accessible-list button > span { grid-row:span 2; color:var(--sun); font:500 14px/1.4 var(--font-display); }
+.planet-accessible-list button strong { font-size:15px; }
+.planet-accessible-list button small { color:var(--day-faint); font-size:14px; }
+.planet-hover-label { position:fixed; z-index:101; max-width:260px; padding:5px 0; color:var(--day); font:500 15px/1.2 var(--font-display); pointer-events:none; }
+.planet-intro { position:absolute; z-index:30; inset:0; display:grid; align-content:center; justify-items:center; overflow:hidden; color:var(--day); background:var(--night); text-align:center; }
+.planet-intro[data-reduced-motion="true"] .intro-veil { opacity:0; }
+.intro-veil { position:absolute; z-index:1; inset:0; background:var(--night); }
+.intro-orbit { position:absolute; z-index:2; top:50%; left:50%; width:min(74vw,760px); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; }
+.intro-rings { width:100%; height:100%; overflow:visible; }
+.intro-contour { fill:none; stroke:var(--day); stroke-width:1; opacity:.55; }
+.intro-contour:nth-child(2) { stroke:var(--sun); }
+.intro-frontier { position:absolute; top:0; left:50%; width:1px; height:100%; transform:rotate(37deg); background:linear-gradient(transparent,var(--sun),transparent); box-shadow:0 0 24px var(--sun); }
+.intro-lantern { position:absolute; z-index:3; top:17%; left:62%; width:12px; height:12px; border-radius:50%; background:var(--sun); box-shadow:0 0 28px 8px var(--sun-wash); }
+.intro-word { position:relative; z-index:4; margin:0 0 15px; color:var(--day); font:720 clamp(86px,16vw,190px)/.8 var(--font-display); letter-spacing:-.095em; }
+.intro-char { display:inline-block; }
+.intro-tagline { position:relative; z-index:4; color:var(--day); font-size:clamp(18px,2vw,22px); line-height:1.45; }
+.intro-tagline-line { margin:0; }
+.intro-tagline em { color:var(--sun); font:italic 400 1.25em/1.2 var(--font-accent); }
+.intro-begin { position:relative; z-index:4; min-width:155px; margin-top:22px; }
+.intro-skip { position:absolute; z-index:5; right:28px; bottom:22px; padding:9px; border:0; color:var(--day-dim); background:transparent; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.planet-flat-fallback { position:absolute; z-index:-1; top:50%; left:50%; width:min(74vh,72vw,720px); aspect-ratio:1; transform:translate(-50%,-50%); }
+.planet-flat-fallback svg { width:100%; height:100%; }
+.flat-node { cursor:pointer; }
+.flat-node circle { fill:var(--day); stroke:var(--night); stroke-width:3; }
+.flat-node-available circle, .flat-node-learning circle { fill:var(--sun); }
+.flat-node-estimated_strong circle { fill:var(--mint); }
+.flat-node-needs_reinforcement circle { fill:var(--ember); }
+.flat-node-not_explored circle { fill:var(--fog); }
+.flat-node.is-selected circle { stroke:var(--sun); stroke-width:4; }
+.planet-loading { position:absolute; inset:0; display:grid; place-content:center; gap:16px; color:var(--day); font-size:16px; text-align:center; }
+.loading-lantern { width:14px; height:14px; margin:auto; border-radius:50%; background:var(--sun); box-shadow:0 0 24px var(--sun); }
+.planet-experience.has-custom-cursor, .planet-experience.has-custom-cursor * { cursor:none!important; }
+.planet-cursor { position:fixed; z-index:100; top:0; left:0; width:27px; height:27px; border:1px solid var(--sun); border-radius:50%; pointer-events:none; transition:width .18s,height .18s,background .18s,box-shadow .18s; }
+.planet-cursor::after { position:absolute; top:50%; left:50%; width:4px; height:4px; border-radius:50%; background:var(--sun); content:""; transform:translate(-50%,-50%); }
+.planet-experience.has-hovered-landmark .planet-cursor { width:44px; height:44px; border-color:var(--day); background:var(--sun-wash); box-shadow:0 0 23px var(--sun-wash); }
+@media (max-width:900px) {
+  .planet-heading { top:77px; left:20px; }
+  .planet-frontier { top:83px; left:20px; }
+  .planet-list-toggle { top:127px; right:20px; }
+  .planet-field-note { top:auto; right:18px; bottom:18px; width:min(440px,45vw); max-height:56svh; padding:26px 22px; }
+  .planet-list-view { inset:185px 4vw 68px; padding:0 20px; }
+  .planet-list-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .planet-experience { min-height:680px; }
+  .planet-heading { top:72px; left:17px; }
+  .planet-frontier { top:82px; left:17px; font-size:14px; }
+  .planet-list-toggle { top:125px; right:15px; min-height:38px; padding:0 12px; font-size:14px; }
+  .planet-sound-toggle { right:13px; bottom:68px; width:38px; height:38px; }
+  .planet-field-note { right:10px; bottom:10px; left:10px; width:auto; max-height:48svh; padding:22px 18px; }
+  .planet-field-note h1 { font-size:clamp(36px,10vw,48px); }
+  .planet-demo-note { right:12px; bottom:14px; left:15px; justify-content:space-between; gap:8px; font-size:14px; }
+  .planet-list-view { inset:180px 0 66px; padding:0 20px 36px; }
+  .planet-list-columns { grid-template-columns:1fr; gap:25px; }
+  .planet-control-hint { bottom:calc(48svh + 20px); left:15px; font-size:14px; }
+  .intro-orbit { width:116vw; }
+  .intro-word { font-size:25vw; }
+  .intro-skip { right:15px; bottom:14px; }
+}
+.planet-intro { background:transparent; }
+.intro-word, .intro-tagline, .intro-begin { position:relative; top:12vh; }
+.intro-veil { opacity:1; }
+.planet-intro[data-reduced-motion="true"] .intro-veil { opacity:.04; }
+.planet-control-hint { opacity:0; transition:opacity .8s ease; }
+.planet-control-hint.is-visible { opacity:1; }
+.planet-continue { position:absolute; z-index:6; left:50%; bottom:22px; transform:translateX(-50%); padding:10px 17px; border:1px solid var(--line); border-radius:999px; color:var(--day); background:var(--night-mid); font-size:15px; white-space:nowrap; }
+.planet-continue:hover { border-color:var(--sun); color:var(--sun); }
+.planet-flat-fallback { z-index:0; }
+.planet-webgl-fallback { position:absolute; inset:0; display:grid; place-items:center; color:var(--day); background:var(--night); font-size:16px; }
+.planet-field-note { width:min(360px,31vw); border:0; border-radius:0; background:linear-gradient(90deg,transparent,var(--night-mid) 10%); }
+@media(max-width:600px) {
+  .planet-field-note { right:0; bottom:0; left:0; width:auto; max-height:56svh; border-radius:20px 20px 0 0; background:var(--night-mid); }
+  .planet-continue { bottom:80px; max-width:calc(100vw - 40px); }
+}
