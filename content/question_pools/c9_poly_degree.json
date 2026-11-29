@@ -1,0 +1,423 @@
+[
+  {
+    "question": "What is the degree of the polynomial -5x^4 - x + 7?",
+    "answer": "4",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [4, 1, 0]. The highest is 4, so the degree is 4.",
+    "wrong_options": [
+      {
+        "text": "-5",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "3",
+        "misconception": "term_count_as_degree"
+      },
+      {
+        "text": "5",
+        "misconception": "sum_of_exponents"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          -5,
+          0,
+          0,
+          -1,
+          7
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0001",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial 8x^2 - 8x?",
+    "answer": "2",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [2, 1]. The highest is 2, so the degree is 2.",
+    "wrong_options": [
+      {
+        "text": "8",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "3",
+        "misconception": "sum_of_exponents"
+      },
+      {
+        "text": "1",
+        "misconception": "lowest_power_as_degree"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          8,
+          -8,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0002",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial 5x^2 - 9?",
+    "answer": "2",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [2, 0]. The highest is 2, so the degree is 2.",
+    "wrong_options": [
+      {
+        "text": "5",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "3",
+        "misconception": "counted_constant_term"
+      },
+      {
+        "text": "0",
+        "misconception": "lowest_power_as_degree"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          5,
+          0,
+          -9
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0003",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial 4x^3 - 7x^5 - 7?",
+    "answer": "5",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [5, 3, 0]. The highest is 5, so the degree is 5.",
+    "wrong_options": [
+      {
+        "text": "-7",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "3",
+        "misconception": "term_count_as_degree"
+      },
+      {
+        "text": "8",
+        "misconception": "sum_of_exponents"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          -7,
+          0,
+          4,
+          0,
+          0,
+          -7
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0004",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial 9x^3 - 4 + 8x^6?",
+    "answer": "6",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [6, 3, 0]. The highest is 6, so the degree is 6.",
+    "wrong_options": [
+      {
+        "text": "8",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "3",
+        "misconception": "term_count_as_degree"
+      },
+      {
+        "text": "9",
+        "misconception": "sum_of_exponents"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          8,
+          0,
+          0,
+          9,
+          0,
+          0,
+          -4
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0005",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial -8x^2 - 9x + 7x^3 - 1?",
+    "answer": "3",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [3, 2, 1, 0]. The highest is 3, so the degree is 3.",
+    "wrong_options": [
+      {
+        "text": "7",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "4",
+        "misconception": "term_count_as_degree"
+      },
+      {
+        "text": "6",
+        "misconception": "sum_of_exponents"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          7,
+          -8,
+          -9,
+          -1
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0006",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the polynomial 5x^5 - 9x^2 + 4x^6 + 9x?",
+    "answer": "6",
+    "hints": [
+      "The degree is the highest power of x that appears.",
+      "The terms may not be in order. Check every term.",
+      "Ignore the coefficients when you look for the highest power."
+    ],
+    "solution": "The powers of x are [6, 5, 2, 1]. The highest is 6, so the degree is 6.",
+    "wrong_options": [
+      {
+        "text": "4",
+        "misconception": "leading_coefficient_as_degree"
+      },
+      {
+        "text": "14",
+        "misconception": "sum_of_exponents"
+      },
+      {
+        "text": "5",
+        "misconception": "first_term_power_as_degree"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          4,
+          5,
+          0,
+          0,
+          -9,
+          9,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0007",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the product (4x^3 + 2x + 1)(4x^2 + 2x)? (Do not expand it.)",
+    "answer": "5",
+    "hints": [
+      "Find the degree of each bracket first.",
+      "When you multiply, the highest powers multiply, so their exponents add.",
+      "The brackets have degrees 3 and 2."
+    ],
+    "solution": "The brackets have degrees 3 and 2. In the product the highest term is x^3 * x^2 = x^5, so the degree is 5.",
+    "wrong_options": [
+      {
+        "text": "6",
+        "misconception": "multiplied_degrees"
+      },
+      {
+        "text": "3",
+        "misconception": "took_larger_degree"
+      },
+      {
+        "text": "4",
+        "misconception": "off_by_one"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          4,
+          0,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0008",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the product (5x^2 - 4x - 1)(2x^2 - x)? (Do not expand it.)",
+    "answer": "4",
+    "hints": [
+      "Find the degree of each bracket first.",
+      "When you multiply, the highest powers multiply, so their exponents add.",
+      "The brackets have degrees 2 and 2."
+    ],
+    "solution": "The brackets have degrees 2 and 2. In the product the highest term is x^2 * x^2 = x^4, so the degree is 4.",
+    "wrong_options": [
+      {
+        "text": "2",
+        "misconception": "took_larger_degree"
+      },
+      {
+        "text": "5",
+        "misconception": "counted_terms"
+      },
+      {
+        "text": "3",
+        "misconception": "off_by_one"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          5,
+          -4,
+          -1
+        ],
+        [
+          2,
+          -1,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0009",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What is the degree of the product (-2x^3 - 2x^2 - x)(-x^2 - 4x)? (Do not expand it.)",
+    "answer": "5",
+    "hints": [
+      "Find the degree of each bracket first.",
+      "When you multiply, the highest powers multiply, so their exponents add.",
+      "The brackets have degrees 3 and 2."
+    ],
+    "solution": "The brackets have degrees 3 and 2. In the product the highest term is x^3 * x^2 = x^5, so the degree is 5.",
+    "wrong_options": [
+      {
+        "text": "6",
+        "misconception": "multiplied_degrees"
+      },
+      {
+        "text": "3",
+        "misconception": "took_larger_degree"
+      },
+      {
+        "text": "4",
+        "misconception": "off_by_one"
+      }
+    ],
+    "check": {
+      "kind": "degree",
+      "polys": [
+        [
+          -2,
+          -2,
+          -1,
+          0
+        ],
+        [
+          -1,
+          -4,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.degree.0010",
+    "concept_id": "c9.poly.degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

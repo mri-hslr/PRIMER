@@ -1,0 +1,399 @@
+[
+  {
+    "question": "What type of polynomial is 9x^2 + 8x, by degree?",
+    "answer": "quadratic",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 2, so it is quadratic.",
+    "wrong_options": [
+      {
+        "text": "cubic",
+        "misconception": "off_by_one"
+      },
+      {
+        "text": "linear",
+        "misconception": "off_by_one"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          9,
+          8,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0001",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is -3x^3 + 2x^2, by degree?",
+    "answer": "cubic",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 3, so it is cubic.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "confused_terms_with_degree"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "linear",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -3,
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0002",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is -5x^3 + 3x^2, by degree?",
+    "answer": "cubic",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 3, so it is cubic.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "confused_terms_with_degree"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "linear",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -5,
+          3,
+          0,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0003",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is 8, by degree?",
+    "answer": "constant",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 0, so it is constant.",
+    "wrong_options": [
+      {
+        "text": "linear",
+        "misconception": "confused_terms_with_degree"
+      },
+      {
+        "text": "quadratic",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "cubic",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          8
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0004",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is -5x, by degree?",
+    "answer": "linear",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 1, so it is linear.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "off_by_one"
+      },
+      {
+        "text": "constant",
+        "misconception": "off_by_one"
+      },
+      {
+        "text": "cubic",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -5,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0005",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is -5, by degree?",
+    "answer": "constant",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 0, so it is constant.",
+    "wrong_options": [
+      {
+        "text": "linear",
+        "misconception": "confused_terms_with_degree"
+      },
+      {
+        "text": "quadratic",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "cubic",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -5
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0006",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is 8x + 2, by degree?",
+    "answer": "linear",
+    "hints": [
+      "Find the highest power of x.",
+      "Terms may be out of order. Check them all.",
+      "0 = constant, 1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The highest power of x is 1, so it is linear.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "confused_terms_with_degree"
+      },
+      {
+        "text": "constant",
+        "misconception": "off_by_one"
+      },
+      {
+        "text": "cubic",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0007",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is (-5x - 4)(2x^2 - 4x + 2), by degree?",
+    "answer": "cubic",
+    "hints": [
+      "Find the degree of each bracket.",
+      "The degree of a product is the sum of the degrees.",
+      "1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The brackets have degrees 1 and 2. The product has degree 3, so it is cubic.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "named_by_highest_factor"
+      },
+      {
+        "text": "linear",
+        "misconception": "named_by_first_factor"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -5,
+          -4
+        ],
+        [
+          2,
+          -4,
+          2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0008",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is (-5x^2 - x + 3)(-5x - 2), by degree?",
+    "answer": "cubic",
+    "hints": [
+      "Find the degree of each bracket.",
+      "The degree of a product is the sum of the degrees.",
+      "1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The brackets have degrees 2 and 1. The product has degree 3, so it is cubic.",
+    "wrong_options": [
+      {
+        "text": "quadratic",
+        "misconception": "named_by_highest_factor"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "linear",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          -5,
+          -1,
+          3
+        ],
+        [
+          -5,
+          -2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0009",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "What type of polynomial is (2x - 1)(3x - 5), by degree?",
+    "answer": "quadratic",
+    "hints": [
+      "Find the degree of each bracket.",
+      "The degree of a product is the sum of the degrees.",
+      "1 = linear, 2 = quadratic, 3 = cubic."
+    ],
+    "solution": "The brackets have degrees 1 and 1. The product has degree 2, so it is quadratic.",
+    "wrong_options": [
+      {
+        "text": "linear",
+        "misconception": "named_by_highest_factor"
+      },
+      {
+        "text": "constant",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "cubic",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "degree_name",
+      "polys": [
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -5
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_degree.0010",
+    "concept_id": "c9.poly.classify_degree",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "c9.poly.intro": [],
+  "c9.poly.terms_coeff": ["c9.poly.intro"],
+  "c9.poly.degree": ["c9.poly.intro"],
+  "c9.poly.classify_terms": ["c9.poly.terms_coeff"],
+  "c9.poly.classify_degree": ["c9.poly.degree"],
+  "c9.poly.value_at_point": ["c9.poly.intro"],
+  "c9.poly.zero_of_poly": ["c9.poly.value_at_point"],
+  "c9.poly.zero_linear": ["c9.poly.zero_of_poly", "c9.poly.classify_degree"],
+  "c9.poly.add_sub": ["c9.poly.terms_coeff"],
+  "c9.poly.multiply": ["c9.poly.add_sub"],
+  "c9.poly.identities_square": ["c9.poly.multiply"],
+  "c9.poly.identities_cubic": ["c9.poly.identities_square"],
+  "c9.poly.long_division": ["c9.poly.multiply", "c9.poly.degree"],
+  "c9.poly.remainder_theorem": ["c9.poly.value_at_point", "c9.poly.long_division"],
+  "c9.poly.factor_theorem": ["c9.poly.remainder_theorem", "c9.poly.zero_of_poly"],
+  "c9.poly.factor_common": ["c9.poly.terms_coeff"],
+  "c9.poly.factor_quadratic": ["c9.poly.factor_common", "c9.poly.multiply"],
+  "c9.poly.factor_by_identities": ["c9.poly.identities_square", "c9.poly.factor_common"],
+  "c9.poly.factor_cubic": ["c9.poly.factor_theorem", "c9.poly.long_division"]
+}

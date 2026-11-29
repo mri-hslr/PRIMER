@@ -1,0 +1,342 @@
+[
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 2x + 2.",
+    "answer": "-1",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "2x + 2 = 0 gives 2x = -2, so x = -1.",
+    "wrong_options": [
+      {
+        "text": "1",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "-2",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "2",
+        "misconception": "constant_term_as_zero"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 2,
+      "b": 2
+    },
+    "id": "c9.poly.zero_linear.0001",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 3x - 12.",
+    "answer": "4",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "3x - 12 = 0 gives 3x = 12, so x = 4.",
+    "wrong_options": [
+      {
+        "text": "-4",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "12",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "1/4",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 3,
+      "b": -12
+    },
+    "id": "c9.poly.zero_linear.0002",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 2x - 8.",
+    "answer": "4",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "2x - 8 = 0 gives 2x = 8, so x = 4.",
+    "wrong_options": [
+      {
+        "text": "-4",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "8",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "1/4",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 2,
+      "b": -8
+    },
+    "id": "c9.poly.zero_linear.0003",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 2x + 5.",
+    "answer": "-5/2",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "2x + 5 = 0 gives 2x = -5, so x = -5/2.",
+    "wrong_options": [
+      {
+        "text": "5/2",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "-5",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "-2/5",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 2,
+      "b": 5
+    },
+    "id": "c9.poly.zero_linear.0004",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 3x - 2.",
+    "answer": "2/3",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "3x - 2 = 0 gives 3x = 2, so x = 2/3.",
+    "wrong_options": [
+      {
+        "text": "-2/3",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "2",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "3/2",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 3,
+      "b": -2
+    },
+    "id": "c9.poly.zero_linear.0005",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 2x - 1.",
+    "answer": "1/2",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "2x - 1 = 0 gives 2x = 1, so x = 1/2.",
+    "wrong_options": [
+      {
+        "text": "-1/2",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "1",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "2",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 2,
+      "b": -1
+    },
+    "id": "c9.poly.zero_linear.0006",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = 5x + 1.",
+    "answer": "-1/5",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "5x + 1 = 0 gives 5x = -1, so x = -1/5.",
+    "wrong_options": [
+      {
+        "text": "1/5",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "-1",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "-5",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": 5,
+      "b": 1
+    },
+    "id": "c9.poly.zero_linear.0007",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = -4x - 2.",
+    "answer": "-1/2",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "-4x - 2 = 0 gives -4x = 2, so x = -1/2.",
+    "wrong_options": [
+      {
+        "text": "1/2",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "2",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "-2",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": -4,
+      "b": -2
+    },
+    "id": "c9.poly.zero_linear.0008",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = -6x + 2.",
+    "answer": "1/3",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "-6x + 2 = 0 gives -6x = -2, so x = 1/3.",
+    "wrong_options": [
+      {
+        "text": "-1/3",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "-2",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "3",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": -6,
+      "b": 2
+    },
+    "id": "c9.poly.zero_linear.0009",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Find the zero of the linear polynomial p(x) = -5x + 1.",
+    "answer": "1/5",
+    "hints": [
+      "The zero is the value of x for which p(x) = 0.",
+      "Write ax + b = 0 and move b to the other side.",
+      "Then divide both sides by the coefficient of x."
+    ],
+    "solution": "-5x + 1 = 0 gives -5x = -1, so x = 1/5.",
+    "wrong_options": [
+      {
+        "text": "-1/5",
+        "misconception": "forgot_to_change_sign"
+      },
+      {
+        "text": "-1",
+        "misconception": "did_not_divide_by_a"
+      },
+      {
+        "text": "5",
+        "misconception": "inverted_ratio"
+      }
+    ],
+    "check": {
+      "kind": "zero_linear",
+      "a": -5,
+      "b": 1
+    },
+    "id": "c9.poly.zero_linear.0010",
+    "concept_id": "c9.poly.zero_linear",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

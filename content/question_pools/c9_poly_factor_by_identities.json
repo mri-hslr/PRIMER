@@ -1,0 +1,493 @@
+[
+  {
+    "question": "Factorise completely: x^2 - 64",
+    "answer": "(x - 8)(x + 8)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^2 - 64 = (x - 8)(x + 8).",
+    "wrong_options": [
+      {
+        "text": "(x - 8)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(x + 8)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(x - 64)(x + 64)",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        0,
+        -64
+      ],
+      "factors": [
+        [
+          1,
+          -8
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0001",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: x^2 - 8x + 16",
+    "answer": "(x - 4)^2",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^2 - 8x + 16 = (x - 4)^2.",
+    "wrong_options": [
+      {
+        "text": "(x + 4)^2",
+        "misconception": "sign_of_middle_term_ignored"
+      },
+      {
+        "text": "(x - 4)(x + 4)",
+        "misconception": "used_difference_of_squares"
+      },
+      {
+        "text": "(x - 16)^2",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        -8,
+        16
+      ],
+      "factors": [
+        [
+          1,
+          -4
+        ],
+        [
+          1,
+          -4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0002",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: x^2 - 10x + 25",
+    "answer": "(x - 5)^2",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^2 - 10x + 25 = (x - 5)^2.",
+    "wrong_options": [
+      {
+        "text": "(x + 5)^2",
+        "misconception": "sign_of_middle_term_ignored"
+      },
+      {
+        "text": "(x - 5)(x + 5)",
+        "misconception": "used_difference_of_squares"
+      },
+      {
+        "text": "(x - 25)^2",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        -10,
+        25
+      ],
+      "factors": [
+        [
+          1,
+          -5
+        ],
+        [
+          1,
+          -5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0003",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 9x^2 - 1",
+    "answer": "(3x - 1)(3x + 1)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, 9x^2 - 1 = (3x - 1)(3x + 1).",
+    "wrong_options": [
+      {
+        "text": "(3x - 1)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(3x + 1)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(9x - 1)(9x + 1)",
+        "misconception": "did_not_root_the_coefficient"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        9,
+        0,
+        -1
+      ],
+      "factors": [
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0004",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 16x^2 - 49",
+    "answer": "(4x - 7)(4x + 7)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, 16x^2 - 49 = (4x - 7)(4x + 7).",
+    "wrong_options": [
+      {
+        "text": "(4x - 7)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(4x + 7)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(4x - 49)(4x + 49)",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        16,
+        0,
+        -49
+      ],
+      "factors": [
+        [
+          4,
+          -7
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0005",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 16x^2 - 81",
+    "answer": "(4x - 9)(4x + 9)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, 16x^2 - 81 = (4x - 9)(4x + 9).",
+    "wrong_options": [
+      {
+        "text": "(4x - 9)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(4x + 9)^2",
+        "misconception": "used_square_identity"
+      },
+      {
+        "text": "(4x - 81)(4x + 81)",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        16,
+        0,
+        -81
+      ],
+      "factors": [
+        [
+          4,
+          -9
+        ],
+        [
+          4,
+          9
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0006",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: 9x^2 + 48x + 64",
+    "answer": "(3x + 8)^2",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, 9x^2 + 48x + 64 = (3x + 8)^2.",
+    "wrong_options": [
+      {
+        "text": "(3x - 8)^2",
+        "misconception": "sign_of_middle_term_ignored"
+      },
+      {
+        "text": "(3x - 8)(3x + 8)",
+        "misconception": "used_difference_of_squares"
+      },
+      {
+        "text": "(3x + 64)^2",
+        "misconception": "did_not_root_the_constant"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        9,
+        48,
+        64
+      ],
+      "factors": [
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          8
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0007",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: x^4 - 16",
+    "answer": "(x - 2)(x + 2)(x^2 + 4)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^4 - 16 = (x - 2)(x + 2)(x^2 + 4).",
+    "wrong_options": [
+      {
+        "text": "(x^2 - 4)(x^2 + 4)",
+        "misconception": "did_not_factor_fully"
+      },
+      {
+        "text": "(x - 2)(x + 2)(x^2 - 4)",
+        "misconception": "sign_slip_in_last_factor"
+      },
+      {
+        "text": "(x - 2)^2(x^2 + 4)",
+        "misconception": "used_square_identity"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        0,
+        0,
+        0,
+        -16
+      ],
+      "factors": [
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0008",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: x^4 - 81",
+    "answer": "(x - 3)(x + 3)(x^2 + 9)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^4 - 81 = (x - 3)(x + 3)(x^2 + 9).",
+    "wrong_options": [
+      {
+        "text": "(x^2 - 9)(x^2 + 9)",
+        "misconception": "did_not_factor_fully"
+      },
+      {
+        "text": "(x - 3)(x + 3)(x^2 - 9)",
+        "misconception": "sign_slip_in_last_factor"
+      },
+      {
+        "text": "(x - 3)^2(x^2 + 9)",
+        "misconception": "used_square_identity"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        0,
+        0,
+        0,
+        -81
+      ],
+      "factors": [
+        [
+          1,
+          -3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          0,
+          9
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0009",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise completely: x^4 - 1",
+    "answer": "(x - 1)(x + 1)(x^2 + 1)",
+    "hints": [
+      "Check whether it matches a^2 + 2ab + b^2, a^2 - 2ab + b^2 or a^2 - b^2.",
+      "Take the square root of the first and the last term to find a and b.",
+      "For a difference of squares: a^2 - b^2 = (a - b)(a + b). Check that nothing can be factorised further."
+    ],
+    "solution": "Using the identity, x^4 - 1 = (x - 1)(x + 1)(x^2 + 1).",
+    "wrong_options": [
+      {
+        "text": "(x^2 - 1)(x^2 + 1)",
+        "misconception": "did_not_factor_fully"
+      },
+      {
+        "text": "(x - 1)(x + 1)(x^2 - 1)",
+        "misconception": "sign_slip_in_last_factor"
+      },
+      {
+        "text": "(x - 1)^2(x^2 + 1)",
+        "misconception": "used_square_identity"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "factors": [
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_by_identities.0010",
+    "concept_id": "c9.poly.factor_by_identities",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

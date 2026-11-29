@@ -1,0 +1,472 @@
+[
+  {
+    "question": "Factorise: x^2 + 9x + 18",
+    "answer": "(x + 3)(x + 6)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + 9x + 18 = (x + 3)(x + 6).",
+    "wrong_options": [
+      {
+        "text": "(x - 6)(x - 3)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x + 4)(x + 5)",
+        "misconception": "right_sum_wrong_product"
+      },
+      {
+        "text": "(x + 1)(x + 18)",
+        "misconception": "constant_and_one"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        9,
+        18
+      ],
+      "factors": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0001",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 + 9x + 20",
+    "answer": "(x + 4)(x + 5)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + 9x + 20 = (x + 4)(x + 5).",
+    "wrong_options": [
+      {
+        "text": "(x - 5)(x - 4)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x + 1)(x + 20)",
+        "misconception": "constant_and_one"
+      },
+      {
+        "text": "(x - 5)(x + 4)",
+        "misconception": "one_sign_flipped"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        9,
+        20
+      ],
+      "factors": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0002",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 + 7x + 10",
+    "answer": "(x + 2)(x + 5)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + 7x + 10 = (x + 2)(x + 5).",
+    "wrong_options": [
+      {
+        "text": "(x - 5)(x - 2)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x + 1)(x + 6)",
+        "misconception": "right_sum_wrong_product"
+      },
+      {
+        "text": "(x + 1)(x + 10)",
+        "misconception": "constant_and_one"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        7,
+        10
+      ],
+      "factors": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0003",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 - 2x - 24",
+    "answer": "(x - 6)(x + 4)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 - 2x - 24 = (x - 6)(x + 4).",
+    "wrong_options": [
+      {
+        "text": "(x - 4)(x + 6)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x - 5)(x + 3)",
+        "misconception": "right_sum_wrong_product"
+      },
+      {
+        "text": "(x - 24)(x + 1)",
+        "misconception": "constant_and_one"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        -2,
+        -24
+      ],
+      "factors": [
+        [
+          1,
+          -6
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0004",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 + x - 56",
+    "answer": "(x - 7)(x + 8)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + x - 56 = (x - 7)(x + 8).",
+    "wrong_options": [
+      {
+        "text": "(x - 8)(x + 7)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x - 8)(x + 9)",
+        "misconception": "right_sum_wrong_product"
+      },
+      {
+        "text": "(x - 56)(x + 1)",
+        "misconception": "constant_and_one"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        1,
+        -56
+      ],
+      "factors": [
+        [
+          1,
+          -7
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0005",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 + 15x + 56",
+    "answer": "(x + 7)(x + 8)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + 15x + 56 = (x + 7)(x + 8).",
+    "wrong_options": [
+      {
+        "text": "(x - 8)(x - 7)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x + 1)(x + 56)",
+        "misconception": "constant_and_one"
+      },
+      {
+        "text": "(x - 8)(x + 7)",
+        "misconception": "one_sign_flipped"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        15,
+        56
+      ],
+      "factors": [
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0006",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: x^2 + 2x - 15",
+    "answer": "(x - 3)(x + 5)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "x^2 + 2x - 15 = (x - 3)(x + 5).",
+    "wrong_options": [
+      {
+        "text": "(x - 5)(x + 3)",
+        "misconception": "sign_flipped"
+      },
+      {
+        "text": "(x - 4)(x + 6)",
+        "misconception": "right_sum_wrong_product"
+      },
+      {
+        "text": "(x - 15)(x + 1)",
+        "misconception": "constant_and_one"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        1,
+        2,
+        -15
+      ],
+      "factors": [
+        [
+          1,
+          -3
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0007",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: 6x^2 - 23x + 20",
+    "answer": "(2x - 5)(3x - 4)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "6x^2 - 23x + 20 = (2x - 5)(3x - 4).",
+    "wrong_options": [
+      {
+        "text": "(2x - 4)(3x - 5)",
+        "misconception": "constants_swapped"
+      },
+      {
+        "text": "(2x + 5)(3x + 4)",
+        "misconception": "signs_flipped"
+      },
+      {
+        "text": "(x - 5)(x - 4)",
+        "misconception": "dropped_leading_coefficients"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        6,
+        -23,
+        20
+      ],
+      "factors": [
+        [
+          2,
+          -5
+        ],
+        [
+          3,
+          -4
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0008",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: 6x^2 - 5x + 1",
+    "answer": "(2x - 1)(3x - 1)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "6x^2 - 5x + 1 = (2x - 1)(3x - 1).",
+    "wrong_options": [
+      {
+        "text": "(2x + 1)(3x + 1)",
+        "misconception": "signs_flipped"
+      },
+      {
+        "text": "(x - 1)(x - 1)",
+        "misconception": "dropped_leading_coefficients"
+      },
+      {
+        "text": "(2x - 1)(3x + 1)",
+        "misconception": "one_sign_flipped"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        6,
+        -5,
+        1
+      ],
+      "factors": [
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0009",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Factorise: 4x^2 - 4x + 1",
+    "answer": "(2x - 1)(2x - 1)",
+    "hints": [
+      "Find two numbers whose product is the constant term (times the x^2 coefficient) and whose sum is the x coefficient.",
+      "Split the middle term using those two numbers, then group.",
+      "Expand your answer to check it."
+    ],
+    "solution": "4x^2 - 4x + 1 = (2x - 1)(2x - 1).",
+    "wrong_options": [
+      {
+        "text": "(2x + 1)(2x + 1)",
+        "misconception": "signs_flipped"
+      },
+      {
+        "text": "(x - 1)(x - 1)",
+        "misconception": "dropped_leading_coefficients"
+      },
+      {
+        "text": "(2x - 1)(2x + 1)",
+        "misconception": "one_sign_flipped"
+      }
+    ],
+    "check": {
+      "kind": "factorise",
+      "expr": [
+        4,
+        -4,
+        1
+      ],
+      "factors": [
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -1
+        ]
+      ]
+    },
+    "id": "c9.poly.factor_quadratic.0010",
+    "concept_id": "c9.poly.factor_quadratic",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

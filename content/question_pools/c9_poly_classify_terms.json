@@ -1,0 +1,430 @@
+[
+  {
+    "question": "Which of these describes the polynomial -2x^4 + 6x^2?",
+    "answer": "binomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 2 term(s), so it is a binomial.",
+    "wrong_options": [
+      {
+        "text": "trinomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "monomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          -2,
+          4
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0001",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial 4x^4 - 9x^3?",
+    "answer": "binomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 2 term(s), so it is a binomial.",
+    "wrong_options": [
+      {
+        "text": "trinomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "monomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          4,
+          4
+        ],
+        [
+          -9,
+          3
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0002",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial 8x^3 + 8x^2 + 6?",
+    "answer": "trinomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 3 term(s), so it is a trinomial.",
+    "wrong_options": [
+      {
+        "text": "polynomial with four terms",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "binomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "monomial",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0003",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial 2x^2?",
+    "answer": "monomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 1 term(s), so it is a monomial.",
+    "wrong_options": [
+      {
+        "text": "binomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0004",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial -2x^5?",
+    "answer": "monomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 1 term(s), so it is a monomial.",
+    "wrong_options": [
+      {
+        "text": "binomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          -2,
+          5
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0005",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial -2x^2?",
+    "answer": "monomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 1 term(s), so it is a monomial.",
+    "wrong_options": [
+      {
+        "text": "binomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0006",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial 4x?",
+    "answer": "monomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 1 term(s), so it is a monomial.",
+    "wrong_options": [
+      {
+        "text": "binomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "wrong_name"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0007",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial 9x^3 + 4x + 4x - 2x^3?",
+    "answer": "binomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 2 term(s), so it is a binomial.",
+    "wrong_options": [
+      {
+        "text": "polynomial with four terms",
+        "misconception": "counted_like_terms_separately"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "monomial",
+        "misconception": "miscounted_terms"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          9,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          -2,
+          3
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0008",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial -x^4 + 6x^2 - 3x^4?",
+    "answer": "binomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 2 term(s), so it is a binomial.",
+    "wrong_options": [
+      {
+        "text": "trinomial",
+        "misconception": "counted_like_terms_separately"
+      },
+      {
+        "text": "monomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "polynomial with four terms",
+        "misconception": "wrong_name"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          -1,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          -3,
+          4
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0009",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Which of these describes the polynomial -4x^2 - 9x^2 + 4x^3 + 2x^3?",
+    "answer": "binomial",
+    "hints": [
+      "First combine like terms (terms with the same power of x).",
+      "Then count the terms that are left. Terms are separated by + or -.",
+      "1 term = monomial, 2 = binomial, 3 = trinomial."
+    ],
+    "solution": "After combining like terms there are 2 term(s), so it is a binomial.",
+    "wrong_options": [
+      {
+        "text": "polynomial with four terms",
+        "misconception": "counted_like_terms_separately"
+      },
+      {
+        "text": "trinomial",
+        "misconception": "miscounted_terms"
+      },
+      {
+        "text": "monomial",
+        "misconception": "miscounted_terms"
+      }
+    ],
+    "check": {
+      "kind": "num_terms",
+      "terms": [
+        [
+          -4,
+          2
+        ],
+        [
+          -9,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "id": "c9.poly.classify_terms.0010",
+    "concept_id": "c9.poly.classify_terms",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "./styles/globals.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));

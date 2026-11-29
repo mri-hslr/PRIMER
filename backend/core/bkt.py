@@ -1,14 +1,22 @@
+
 from __future__ import annotations
 
-"""
-Pure BKT math. No I/O, no globals, no session state here.
+import math
 
-Every function takes p_t/p_g/p_s explicitly instead of reading them
-from config. This is deliberate: once you fit P(L0)/P(T)/P(G)/P(S)
-per skill (or per student) instead of one fixed set for everything,
-these functions must already accept different numbers without being
-rewritten.
-"""
+
+def _validate_probability(name: str, value: float) -> float:
+    """Validate that a value is a finite probability between 0 and 1."""
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be a number")
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{name} must be a number")
+
+    if not math.isfinite(value) or not 0 <= value <= 1:
+        raise ValueError(f"{name} must be between 0 and 1")
+
+    return value
 
 
 def bkt_update(
@@ -19,48 +27,69 @@ def bkt_update(
     p_s: float,
 ) -> float:
     """
-    One standard BKT update:
-    1) revise belief using the observed response (Bayes' rule)
-    2) apply the learning transition
+    Update the probability that a student knows a skill.
+
+    Steps:
+    1. Update knowledge belief using Bayes' rule.
+    2. Apply the learning transition.
     """
+
+    p_knowledge = _validate_probability("p_knowledge", p_knowledge)
+    p_t = _validate_probability("p_t", p_t)
+    p_g = _validate_probability("p_g", p_g)
+    p_s = _validate_probability("p_s", p_s)
+
+    if type(response) is not int or response not in (0, 1):
+        raise ValueError("response must be integer 0 or 1")
+
     if response == 1:
-        p_correct_given_knowledge = 1 - p_s
-        p_correct_given_not_knowledge = p_g
-
-        p_correct = (
-            p_knowledge * p_correct_given_knowledge
-            + (1 - p_knowledge) * p_correct_given_not_knowledge
+        likelihood = (
+            p_knowledge * (1 - p_s)
+            + (1 - p_knowledge) * p_g
         )
 
-        p_after_observation = (
-            p_knowledge * p_correct_given_knowledge
-        ) / p_correct
-
-    elif response == 0:
-        p_wrong_given_knowledge = p_s
-        p_wrong_given_not_knowledge = 1 - p_g
-
-        p_wrong = (
-            p_knowledge * p_wrong_given_knowledge
-            + (1 - p_knowledge) * p_wrong_given_not_knowledge
-        )
-
-        p_after_observation = (
-            p_knowledge * p_wrong_given_knowledge
-        ) / p_wrong
+        numerator = p_knowledge * (1 - p_s)
 
     else:
-        raise ValueError("response must be 0 or 1")
+        likelihood = (
+            p_knowledge * p_s
+            + (1 - p_knowledge) * (1 - p_g)
+        )
 
-    return (
+        numerator = p_knowledge * p_s
+
+    if likelihood == 0:
+        raise ValueError(
+            "Observed response has zero probability under BKT parameters"
+        )
+
+    p_after_observation = numerator / likelihood
+
+    p_after_learning = (
         p_after_observation
         + (1 - p_after_observation) * p_t
     )
 
+    return _validate_probability(
+        "updated mastery",
+        p_after_learning,
+    )
 
-def predict_correct(p_knowledge: float, p_g: float, p_s: float) -> float:
-    """Probability that the NEXT answer will be correct."""
-    return (
+
+def predict_correct(
+    p_knowledge: float,
+    p_g: float,
+    p_s: float,
+) -> float:
+    """Predict the probability of answering the next question correctly."""
+
+    p_knowledge = _validate_probability("p_knowledge", p_knowledge)
+    p_g = _validate_probability("p_g", p_g)
+    p_s = _validate_probability("p_s", p_s)
+
+    result = (
         p_knowledge * (1 - p_s)
         + (1 - p_knowledge) * p_g
     )
+
+    return _validate_probability("predicted probability", result)

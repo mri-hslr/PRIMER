@@ -1,0 +1,446 @@
+[
+  {
+    "question": "Divide p(x) = -3x^2 - 3x + 1 by (x - 2). What is the quotient?",
+    "answer": "-3x - 9",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with 2: each new number = coefficient + 2 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -3x - 9 and remainder -17.",
+    "wrong_options": [
+      {
+        "text": "-3x + 3",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-3x - 6",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "-3x - 17",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -3,
+        -3,
+        1
+      ],
+      "a": 2,
+      "quotient": [
+        -3,
+        -9
+      ],
+      "remainder": -17
+    },
+    "id": "c9.poly.long_division.0001",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = 2x^2 + 3x + 4 by (x - 2). What is the quotient?",
+    "answer": "2x + 7",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with 2: each new number = coefficient + 2 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient 2x + 7 and remainder 18.",
+    "wrong_options": [
+      {
+        "text": "2x - 1",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "2x + 5",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "2x + 18",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        2,
+        3,
+        4
+      ],
+      "a": 2,
+      "quotient": [
+        2,
+        7
+      ],
+      "remainder": 18
+    },
+    "id": "c9.poly.long_division.0002",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = -3x^2 + 2x + 1 by (x - 1). What is the quotient?",
+    "answer": "-3x - 1",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with 1: each new number = coefficient + 1 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -3x - 1 and remainder 0.",
+    "wrong_options": [
+      {
+        "text": "-3x + 5",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-3x",
+        "misconception": "remainder_mixed_into_quotient"
+      },
+      {
+        "text": "-3x + 2",
+        "misconception": "ignored_a"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -3,
+        2,
+        1
+      ],
+      "a": 1,
+      "quotient": [
+        -3,
+        -1
+      ],
+      "remainder": 0
+    },
+    "id": "c9.poly.long_division.0003",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "easy",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = 2x^3 + 2x^2 - 4x + 2 by (x + 3). What is the quotient?",
+    "answer": "2x^2 - 4x + 8",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -3: each new number = coefficient + -3 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient 2x^2 - 4x + 8 and remainder -22.",
+    "wrong_options": [
+      {
+        "text": "2x^2 + 8x + 20",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "2x^2 + 4x",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "2x^2 - 4x - 22",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        2,
+        2,
+        -4,
+        2
+      ],
+      "a": -3,
+      "quotient": [
+        2,
+        -4,
+        8
+      ],
+      "remainder": -22
+    },
+    "id": "c9.poly.long_division.0004",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = -2x^3 + x^2 + 2x by (x - 2). What is the quotient?",
+    "answer": "-2x^2 - 3x - 4",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with 2: each new number = coefficient + 2 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -2x^2 - 3x - 4 and remainder -8.",
+    "wrong_options": [
+      {
+        "text": "-2x^2 + 5x - 8",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-2x^2 - x + 1",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "-2x^2 - 3x - 8",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -2,
+        1,
+        2,
+        0
+      ],
+      "a": 2,
+      "quotient": [
+        -2,
+        -3,
+        -4
+      ],
+      "remainder": -8
+    },
+    "id": "c9.poly.long_division.0005",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = -2x^3 + 4x^2 + x + 3 by (x + 2). What is the quotient?",
+    "answer": "-2x^2 + 8x - 15",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -2: each new number = coefficient + -2 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -2x^2 + 8x - 15 and remainder 33.",
+    "wrong_options": [
+      {
+        "text": "-2x^2 + 1",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-2x^2 + 2x + 3",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "-2x^2 + 8x + 33",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -2,
+        4,
+        1,
+        3
+      ],
+      "a": -2,
+      "quotient": [
+        -2,
+        8,
+        -15
+      ],
+      "remainder": 33
+    },
+    "id": "c9.poly.long_division.0006",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = 3x^3 + 5x^2 + 3x - 1 by (x + 2). What is the quotient?",
+    "answer": "3x^2 - x + 5",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -2: each new number = coefficient + -2 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient 3x^2 - x + 5 and remainder -11.",
+    "wrong_options": [
+      {
+        "text": "3x^2 + 11x + 25",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "3x^2 + 8x + 11",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "3x^2 - x - 11",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        3,
+        5,
+        3,
+        -1
+      ],
+      "a": -2,
+      "quotient": [
+        3,
+        -1,
+        5
+      ],
+      "remainder": -11
+    },
+    "id": "c9.poly.long_division.0007",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "medium",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = -3x^3 - 5x^2 - x - 4 by (x + 3). What is the quotient?",
+    "answer": "-3x^2 + 4x - 13",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -3: each new number = coefficient + -3 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -3x^2 + 4x - 13 and remainder 35.",
+    "wrong_options": [
+      {
+        "text": "-3x^2 - 14x - 43",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-3x^2 - 8x - 9",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "-3x^2 + 4x + 35",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -3,
+        -5,
+        -1,
+        -4
+      ],
+      "a": -3,
+      "quotient": [
+        -3,
+        4,
+        -13
+      ],
+      "remainder": 35
+    },
+    "id": "c9.poly.long_division.0008",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = 4x^3 - 3x^2 - 2 by (x + 1). What is the quotient?",
+    "answer": "4x^2 - 7x + 7",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -1: each new number = coefficient + -1 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient 4x^2 - 7x + 7 and remainder -9.",
+    "wrong_options": [
+      {
+        "text": "4x^2 + x + 1",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "4x^2 - 7x - 9",
+        "misconception": "remainder_mixed_into_quotient"
+      },
+      {
+        "text": "4x^2 - 3x",
+        "misconception": "ignored_a"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        4,
+        -3,
+        0,
+        -2
+      ],
+      "a": -1,
+      "quotient": [
+        4,
+        -7,
+        7
+      ],
+      "remainder": -9
+    },
+    "id": "c9.poly.long_division.0009",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  },
+  {
+    "question": "Divide p(x) = -3x^3 + 5x^2 + 3x + 4 by (x + 4). What is the quotient?",
+    "answer": "-3x^2 + 17x - 65",
+    "hints": [
+      "Divide the leading term of p(x) by x to get the first term of the quotient.",
+      "Multiply the divisor by that term, subtract, and bring down the next term.",
+      "Using synthetic division with -4: each new number = coefficient + -4 * (previous result)."
+    ],
+    "solution": "Dividing gives quotient -3x^2 + 17x - 65 and remainder 264.",
+    "wrong_options": [
+      {
+        "text": "-3x^2 - 7x - 25",
+        "misconception": "used_wrong_sign_of_a"
+      },
+      {
+        "text": "-3x^2 + 2x + 5",
+        "misconception": "forgot_to_multiply_by_a"
+      },
+      {
+        "text": "-3x^2 + 17x + 264",
+        "misconception": "remainder_mixed_into_quotient"
+      }
+    ],
+    "check": {
+      "kind": "divide",
+      "p": [
+        -3,
+        5,
+        3,
+        4
+      ],
+      "a": -4,
+      "quotient": [
+        -3,
+        17,
+        -65
+      ],
+      "remainder": 264
+    },
+    "id": "c9.poly.long_division.0010",
+    "concept_id": "c9.poly.long_division",
+    "difficulty": "hard",
+    "is_probe": false,
+    "verified_by_code": true
+  }
+]
