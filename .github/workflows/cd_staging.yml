@@ -1,0 +1,91 @@
+
+name: Deploy PRIMER - Staging
+
+on:
+  push:
+    branches:
+      - development
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: primer-staging-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Staging EC2
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
+
+      - name: Deploy to Staging Server
+        run: |
+          ssh -o StrictHostKeyChecking=accept-new \
+            -o ServerAliveInterval=30 \
+            ubuntu@13.54.120.230 'bash -se' <<'REMOTE'
+
+          set -Eeuo pipefail
+
+          cd /home/ubuntu/PRIMER
+
+          echo "Fetching latest code..."
+
+          git fetch origin
+          git switch development
+          git pull --ff-only origin development
+
+          echo "Installing Python dependencies..."
+
+          python3 -m venv .venv
+
+          .venv/bin/python -m pip install \
+            -r requirements-prod.txt
+
+          echo "Installing frontend dependencies..."
+
+          npm --prefix frontend ci
+
+          echo "Building frontend..."
+
+          npm --prefix frontend run build
+
+          echo "Restarting backend..."
+
+          pm2 delete backend || true
+
+          pm2 start ecosystem.config.js \
+            --only backend \
+            --update-env
+
+          echo "Checking backend health..."
+
+          for i in {1..15}; do
+            if curl -fsS http://127.0.0.1:5050/ \
+              > /dev/null; then
+              echo "Backend is healthy!"
+              break
+            fi
+
+            if [ "$i" -eq 15 ]; then
+              echo "Backend health check failed!"
+              pm2 logs backend --lines 50 --nostream
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          pm2 save
+
+          echo "Staging deployment completed successfully!"
+
+          REMOTE
