@@ -24,10 +24,10 @@ jobs:
     steps:
       - name: Verify production SSH secret
         env:
-          PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          PRODUCTION_SSH_PRIVATE_KEY: ${{ secrets.PRODUCTION_SSH_PRIVATE_KEY }}
         run: |
-          if [ -z "$PROD_SSH_PRIVATE_KEY" ]; then
-            echo "::error::Missing PROD_SSH_PRIVATE_KEY. Configure it in the production environment's Actions secrets."
+          if [ -z "$PRODUCTION_SSH_PRIVATE_KEY" ]; then
+            echo "::error::Missing PRODUCTION_SSH_PRIVATE_KEY. Configure it in the production environment's Actions secrets."
             exit 1
           fi
 
