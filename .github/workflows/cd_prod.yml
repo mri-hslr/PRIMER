@@ -40,7 +40,7 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=accept-new \
             -o ServerAliveInterval=30 \
-            ubuntu@16.178.32.141 'bash -se' <<'REMOTE'
+            ubuntu@3.24.18.58 'bash -se' <<'REMOTE'
 
           set -Eeuo pipefail
 
