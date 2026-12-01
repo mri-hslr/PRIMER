@@ -123,7 +123,7 @@ jobs:
           echo "Checking public-facing Nginx locally..."
 
           curl -fsS \
-            -H "Host: 16.178.32.141" \
+            -H "Host: 3.24.18.58" \
             http://127.0.0.1/ > /dev/null
 
           pm2 save
