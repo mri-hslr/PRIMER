@@ -39,7 +39,9 @@ function PublicOnly() {
 function RootLanding() {
   const { user, loading } = useAuth()
   if (loading) return <div className="page-loading" role="status">Opening PRIMER…</div>
-  return user ? <Navigate to="/explore" replace /> : <AppShell><PublicWorldPage /></AppShell>
+  return user
+    ? <Navigate to="/explore" replace />
+    : <AppShell><AuthPage key="login" mode="login" /></AppShell>
 }
 
 export function AppRouter() {
