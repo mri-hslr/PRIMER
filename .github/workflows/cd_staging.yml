@@ -35,6 +35,10 @@ jobs:
 
           set -Eeuo pipefail
 
+          # Load NVM so npm and PM2 are available
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
           cd /home/ubuntu/PRIMER
 
           echo "Fetching latest code..."
@@ -66,7 +70,7 @@ jobs:
             --only backend \
             --update-env
 
-          echo "Checking backend health..."
+          echo "Checking Flask backend..."
 
           for i in {1..15}; do
             if curl -fsS http://127.0.0.1:5050/ \
@@ -83,6 +87,29 @@ jobs:
 
             sleep 2
           done
+
+          echo "Deploying staging Nginx configuration..."
+
+          sudo cp deploy/nginx/staging.conf \
+            /etc/nginx/sites-available/primer-staging
+
+          sudo ln -sfn \
+            /etc/nginx/sites-available/primer-staging \
+            /etc/nginx/sites-enabled/primer-staging
+
+          echo "Validating Nginx configuration..."
+
+          sudo nginx -t
+
+          echo "Reloading Nginx..."
+
+          sudo systemctl reload nginx
+
+          echo "Checking public-facing Nginx locally..."
+
+          curl -fsS \
+            -H "Host: 13.54.120.230" \
+            http://127.0.0.1/ > /dev/null
 
           pm2 save
 
