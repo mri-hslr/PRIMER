@@ -1,5 +1,6 @@
 
 import re
+import math
 from decimal import Decimal, InvalidOperation
 import ast
 from fractions import Fraction
@@ -418,6 +419,17 @@ def _same_polynomial(a, b):
     return _clean_poly(a) == _clean_poly(b)
 
 
+def polynomial_answers_equal(left: str, right: str) -> bool:
+    """Compare two supported polynomial expressions without grading either."""
+    parsed_left = _parse_polynomial(left)
+    parsed_right = _parse_polynomial(right)
+    return bool(
+        parsed_left is not None
+        and parsed_right is not None
+        and _same_polynomial(parsed_left[0], parsed_right[0])
+    )
+
+
 def _polynomial_degree(poly):
     nonzero_powers = [
         power for power, coefficient in poly.items()
@@ -603,6 +615,20 @@ def grade_factorise(student_answer: str, check: dict) -> bool:
         submitted_factors = [
             _evaluate_ast(node) for node in _factor_nodes(parsed[1].body)
         ]
+
+        # A non-monomial factor with integer content greater than one is not
+        # completely factorised (for example, 3x - 12 still has a common 3).
+        # Keep scalar redistribution available as a separate scalar factor.
+        for factor in submitted_factors:
+            cleaned = _clean_poly(factor)
+            if len(cleaned) > 1:
+                denominator = 1
+                for coefficient in cleaned.values():
+                    denominator = math.lcm(denominator, coefficient.denominator)
+                integer_coefficients = [abs(int(value * denominator)) for value in cleaned.values()]
+                content = math.gcd(*integer_coefficients) if integer_coefficients else 1
+                if content != 1:
+                    return False
 
         return (
             _normalise_factor_multiset(submitted_factors)

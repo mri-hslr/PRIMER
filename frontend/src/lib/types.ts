@@ -25,6 +25,7 @@ export interface LearningConcept {
   status: ConceptStatus
   available: boolean
   estimated_understanding: number | null
+  estimated_understanding_now?: number | null
   interaction_count: number
   correct_count: number
   last_activity_at: string | null
@@ -41,7 +42,24 @@ export interface Assignment {
   concept_id: string
   difficulty: number
   question_text: string
-  hints: string[]
+  choices?: string[]
+  hints_total: number
+  hints_revealed: number
+  reason?: string
+}
+
+export interface SessionSummary {
+  session: { id: string; started_at: string; ended_at: string | null; end_reason: string | null }
+  concepts: Array<{ concept_id: string; name: string; start_mastery: number | null; end_mastery: number | null; questions: number; accuracy: number; hints_used: number }>
+  top_misconceptions: Array<{ tag: string; count: number; text: string | null }>
+  practice_next: string[]
+  encouragement: string
+  questions: number
+}
+
+export interface ActiveAssignmentResponse {
+  assignment: Assignment | null
+  session?: { ended: boolean; end_reason: string; id: string; summary: SessionSummary | null }
 }
 
 export interface AnswerResult {
@@ -54,6 +72,17 @@ export interface AnswerResult {
   predicted_probability_correct: number
   action: string
   next_difficulty: string
+  hints_used?: number | null
+  response_time_ms?: number | null
+  update_weight?: number | null
+  low_confidence?: boolean
+  remediation?: { tag: string; text: string } | null
+}
+
+export interface RevealedHint {
+  hint: string
+  hints_revealed: number
+  hints_total: number
 }
 
 export interface ProgressConcept {

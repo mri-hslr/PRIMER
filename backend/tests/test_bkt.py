@@ -55,6 +55,22 @@ class TestBKT(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "zero probability"):
             bkt_update(1.0, 1, 0.0, 0.0, 1.0)
 
+    def test_full_weight_preserves_legacy_update_and_hints_reduce_correct_update(self):
+        legacy = bkt_update(0.4, 1, 0.2, 0.2, 0.1)
+        self.assertEqual(legacy, bkt_update(0.4, 1, 0.2, 0.2, 0.1, weight=1.0))
+        weighted = [bkt_update(0.4, 1, 0.2, 0.2, 0.1, weight=w) for w in (1.0, 0.6, 0.35, 0.15)]
+        self.assertEqual(weighted, sorted(weighted, reverse=True))
+
+    def test_weight_does_not_change_wrong_answer_update(self):
+        legacy = bkt_update(0.4, 0, 0.2, 0.2, 0.1)
+        for weight in (0.0, 0.15, 0.6, 1.0):
+            self.assertEqual(legacy, bkt_update(0.4, 0, 0.2, 0.2, 0.1, weight=weight))
+
+    def test_weight_is_validated_as_a_probability(self):
+        for weight in (-0.1, 1.1, float("nan"), True):
+            with self.assertRaises(ValueError):
+                bkt_update(0.4, 1, 0.2, 0.2, 0.1, weight=weight)
+
 
 if __name__ == "__main__":
     unittest.main()

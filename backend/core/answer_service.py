@@ -1,10 +1,18 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from typing import Callable
+
+from config import TUTOR_CONFIG
+from core.adaptive_signals import calculate_update_weight, response_time_ms as measure_response_time
 from core.bkt import bkt_update, predict_correct
 from core.db import connection
 from core.grading import grade_answer
+from core.misconceptions import match_misconception, remediation_for_tag
 from core.policy import choose_action
+from core.learner_speed import estimate_learning_multiplier
+from core.bkt_parameters import BKT_MODEL
 
 from core.repository import (
     lock_student,
@@ -12,10 +20,20 @@ from core.repository import (
     get_bkt_parameters_in_transaction,
     get_current_mastery_in_transaction,
     get_recent_responses_in_transaction,
+    get_recent_response_times_in_transaction,
+    get_recent_misconception_history_in_transaction,
     insert_interaction_in_transaction,
     mark_assignment_answered_in_transaction,
     upsert_mastery_state_in_transaction,
+    get_student_profile_in_transaction,
+    get_learning_speed_history_in_transaction,
+    upsert_student_profile_in_transaction,
+    get_prerequisite_mastery_in_transaction,
 )
+
+
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 def submit_answer(
@@ -25,6 +43,7 @@ def submit_answer(
     student_answer: str,
     response_time_ms: int | None = None,
     hints_used: int = 0,
+    clock: Callable[[], datetime] | None = None,
 ) -> dict:
     """
     Grade an answer, update BKT mastery, and persist the interaction.
@@ -87,8 +106,62 @@ def submit_answer(
             student_answer,
             check_payload,
         )
+        misconception = (
+            match_misconception(
+                student_answer,
+                assignment.get("wrong_options"),
+                check_payload,
+            )
+            if not correct else None
+        )
+        remediation = None
+        if misconception:
+            previous_misconceptions = get_recent_misconception_history_in_transaction(
+                conn,
+                user_id,
+                assignment["concept_id"],
+                limit=max(0, TUTOR_CONFIG.misconception_window - 1),
+            )
+            remediation = remediation_for_tag(
+                misconception, previous_misconceptions, TUTOR_CONFIG
+            )
 
         response = int(correct)
+
+        # Client telemetry is retained only for comparison. Adaptation uses
+        # the server-side hint counter and the server's assignment timestamp.
+        client_hints_used = (
+            hints_used if isinstance(hints_used, int) and not isinstance(hints_used, bool) and 0 <= hints_used <= 32767 else None
+        )
+        client_response_time_ms = (
+            response_time_ms
+            if isinstance(response_time_ms, int) and not isinstance(response_time_ms, bool) and 0 <= response_time_ms <= 2_147_483_647
+            else None
+        )
+        server_hints_used = max(0, int(assignment.get("hints_revealed") or 0))
+        now = clock() if clock is not None else _utc_now()
+        measured_response_ms = measure_response_time(
+            assignment.get("first_served_at"), now, TUTOR_CONFIG.max_valid_response_ms
+        )
+        recent_times = (
+            get_recent_response_times_in_transaction(conn, user_id, limit=TUTOR_CONFIG.time_history_limit)
+            if measured_response_ms is not None else []
+        )
+        update_weight, low_confidence = calculate_update_weight(
+            server_hints_used,
+            measured_response_ms,
+            recent_times,
+            hint_weights=TUTOR_CONFIG.hint_weights,
+            use_time_signals=TUTOR_CONFIG.use_time_signals,
+            fallback_median_ms=TUTOR_CONFIG.fallback_response_median_ms,
+            fast_floor_ms=TUTOR_CONFIG.fast_response_floor_ms,
+            fast_median_fraction=TUTOR_CONFIG.fast_response_median_fraction,
+            fast_correct_weight=TUTOR_CONFIG.fast_correct_weight,
+            slow_floor_ms=TUTOR_CONFIG.slow_response_floor_ms,
+            slow_median_multiple=TUTOR_CONFIG.slow_response_median_multiple,
+            slow_correct_weight=TUTOR_CONFIG.slow_correct_weight,
+            correct=correct,
+        )
 
         # -------------------------------------------------
         # 5. Retrieve BKT parameters
@@ -103,6 +176,8 @@ def submit_answer(
         p_t = parameters["p_t"]
         p_g = parameters["p_g"]
         p_s = parameters["p_s"]
+        profile = get_student_profile_in_transaction(conn, user_id)
+        learn_mult = float(profile["learn_mult"])
 
         # -------------------------------------------------
         # 6. Retrieve current mastery
@@ -113,6 +188,9 @@ def submit_answer(
             user_id,
             assignment["concept_id"],
             p_l0,
+        )
+        prerequisite_mastery = get_prerequisite_mastery_in_transaction(
+            conn, user_id, assignment["concept_id"], now=now,
         )
 
         # -------------------------------------------------
@@ -132,9 +210,10 @@ def submit_answer(
         mastery_after = bkt_update(
             mastery_before,
             response,
-            p_t,
+            min(0.95, p_t * learn_mult),
             p_g,
             p_s,
+            weight=update_weight,
         )
 
         # -------------------------------------------------
@@ -179,9 +258,32 @@ def submit_answer(
             mastery_before=mastery_before,
             mastery_after=mastery_after,
             action=action,
-            response_time_ms=response_time_ms,
-            hints_used=hints_used,
+            response_time_ms=measured_response_ms,
+            hints_used=server_hints_used,
+            client_response_time_ms=client_response_time_ms,
+            client_hints_used=client_hints_used,
+            server_timing_valid=measured_response_ms is not None,
+            update_weight=update_weight,
+            low_confidence=low_confidence,
+            misconception=misconception,
+            learn_mult=learn_mult,
+            features={"mastery": prerequisite_mastery, "action": action,
+                      "reason_code": "BKT_ACTION", "hints_used": server_hints_used,
+                      "response_time_ms": measured_response_ms, "learn_mult": learn_mult,
+                      "session_id": str(assignment["session_id"]) if assignment.get("session_id") else None},
+            session_id=str(assignment["session_id"]) if assignment.get("session_id") else None,
         )
+
+        speed_history = get_learning_speed_history_in_transaction(conn, user_id, TUTOR_CONFIG.learn_history_limit)
+        speed, n_obs = estimate_learning_multiplier(
+            speed_history, BKT_MODEL.global_parameters.as_record(),
+            prior_sigma=TUTOR_CONFIG.learn_prior_sigma,
+            grid_size=TUTOR_CONFIG.learn_grid_size,
+            minimum=TUTOR_CONFIG.learn_min_interactions,
+            lower=TUTOR_CONFIG.learn_mult_min,
+            upper=TUTOR_CONFIG.learn_mult_max,
+        )
+        upsert_student_profile_in_transaction(conn, user_id, speed, n_obs)
 
         # Keep a canonical student-KC state alongside immutable interaction
         # history. This update shares the same transaction and rollback scope.
@@ -208,7 +310,7 @@ def submit_answer(
     # 13. Return safe result AFTER successful commit
     # -----------------------------------------------------
 
-    return {
+    result = {
         "interaction_id": interaction_id,
         "assignment_id": assignment["assignment_id"],
         "concept_id": assignment["concept_id"],
@@ -219,4 +321,12 @@ def submit_answer(
         "mastery_after": mastery_after,
         "action": action,
         "next_difficulty": next_difficulty,
+        "hints_used": server_hints_used,
+        "response_time_ms": measured_response_ms,
+        "update_weight": update_weight,
+        "low_confidence": low_confidence,
+        "misconception": misconception,
     }
+    if remediation:
+        result["remediation"] = remediation
+    return result

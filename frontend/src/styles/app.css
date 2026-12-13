@@ -68,6 +68,12 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .answer-label > span { color:var(--day-dim); }
 .answer-label textarea { min-height:75px; }
 .answer-label small { color:var(--day-faint); font-size:14px; }
+.practice-choices { display:grid; gap:10px; max-width:780px; margin:34px 0 0; padding:0; border:0; }
+.practice-choices legend { margin-bottom:12px; color:var(--day-dim); font-size:16px; }
+.practice-choice { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid var(--line); color:var(--day); font-size:20px; cursor:pointer; }
+.practice-choice:has(input:checked) { border-color:var(--sun); background:color-mix(in srgb,var(--sun) 8%,transparent); }
+.practice-choice input { width:18px; height:18px; flex:none; accent-color:var(--sun); }
+.practice-choice:has(input:disabled) { cursor:default; }
 .practice-actions { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:28px; }
 .practice-actions .button-primary { min-width:205px; }
 .hint-card { margin:22px 0; color:var(--day); }
@@ -248,6 +254,8 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .practice-page { max-width:1000px; padding-top:48px; }
 .practice-question { position:relative; width:min(880px,100%); max-width:880px; margin:0 auto; padding:clamp(24px,4vw,42px); border:1px solid color-mix(in srgb,var(--day) 14%,transparent); border-radius:22px; background:color-mix(in srgb,var(--night) 84%,transparent); -webkit-backdrop-filter:blur(16px) saturate(110%); backdrop-filter:blur(16px) saturate(110%); box-shadow:0 24px 70px color-mix(in srgb,var(--night) 40%,transparent); }
 .practice-question .practice-topic { margin-bottom:16px; font-size:16px; }
+.practice-reason { margin:-6px 0 18px; color:var(--mint); font-size:15px; }
+.practice-remediation { margin-top:24px; max-width:760px; color:var(--sun); font:400 20px/1.45 var(--font-accent); }
 .practice-question .question-heading { font-size:clamp(30px,4.4vw,58px); }
 .practice-question .answer-label { margin-top:30px; }
 .practice-question .answer-label > span { position:static; display:block; width:auto; height:auto; clip-path:none; overflow:visible; color:var(--day-dim); font-size:15px; }

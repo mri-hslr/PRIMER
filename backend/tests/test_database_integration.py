@@ -1,8 +1,8 @@
-"""Integration tests for an explicitly configured local PostgreSQL test DB.
+"""Integration tests for an explicitly configured isolated PostgreSQL test DB.
 
-Set PRIMER_TEST_DATABASE_URL to a loopback database whose name contains "test"
-and apply migrations 001–007 to it before running. This module refuses remote
-hosts and never falls back to DATABASE_URL or the developer's .env file.
+Set TEST_DATABASE_URL to a database whose name contains "test" and apply
+migrations 001–010 before running. Remote hosts require an explicit opt-in and
+must differ from DATABASE_URL. This module never connects through a pooler.
 """
 
 from __future__ import annotations
@@ -17,20 +17,113 @@ from unittest.mock import patch
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from werkzeug.security import generate_password_hash
+from config import DATABASE_URL as CONFIG_DATABASE_URL
+
+
+LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1", ""}
+
+
+def database_url_skip_reason(
+    test_database_url: str | None,
+    database_url: str | None,
+    allow_remote: str | None,
+) -> str | None:
+    """Return a safe skip reason, or None when the test DB URL is allowed."""
+    if not test_database_url:
+        return "TEST_DATABASE_URL is not configured"
+    try:
+        test_info = conninfo_to_dict(test_database_url)
+    except Exception:
+        return "TEST_DATABASE_URL is invalid"
+
+    host = (test_info.get("host") or "").strip().lower()
+    test_dbname = (test_info.get("dbname") or "").strip()
+    hosts = [part.strip() for part in host.split(",") if part.strip()]
+    is_loopback = not hosts or all(part in LOOPBACK_HOSTS for part in hosts)
+    host_labels = [label for part in hosts for label in part.split(".")]
+    if not is_loopback and any(label.endswith("-pooler") for label in host_labels):
+        return "Skipping remote test database: pooler hosts are not allowed; use a direct PostgreSQL host"
+    if not test_dbname or "test" not in test_dbname.lower():
+        return "Integration tests require a database name containing 'test'"
+    if is_loopback:
+        return None
+    if allow_remote != "1":
+        return "Remote test database is disabled; set PRIMER_ALLOW_REMOTE_TEST_DB=1 to opt in"
+    if not database_url:
+        return "Remote test database requires DATABASE_URL so its database name can be checked"
+    try:
+        real_dbname = (conninfo_to_dict(database_url).get("dbname") or "").strip()
+    except Exception:
+        return "DATABASE_URL is invalid; cannot verify the remote test database name"
+    if not real_dbname:
+        return "DATABASE_URL has no database name; cannot verify the remote test database"
+    if test_dbname.lower() == real_dbname.lower():
+        return "Remote test database name must differ from the DATABASE_URL database name"
+    return None
+
+
+class TestDatabaseUrlGuard(unittest.TestCase):
+    def test_loopback_rule_remains_allowed_without_remote_opt_in(self):
+        self.assertIsNone(database_url_skip_reason(
+            "postgresql://user:pass@localhost/primer_test", None, None
+        ))
+
+    def test_remote_host_requires_explicit_opt_in(self):
+        reason = database_url_skip_reason(
+            "postgresql://user:pass@db.example.test/primer_test",
+            "postgresql://user:pass@db.example.test/primer_dev",
+            None,
+        )
+        self.assertIn("PRIMER_ALLOW_REMOTE_TEST_DB=1", reason)
+
+    def test_remote_host_requires_test_database_name(self):
+        reason = database_url_skip_reason(
+            "postgresql://user:pass@db.example.test/primer_dev",
+            "postgresql://user:pass@db.example.test/primer",
+            "1",
+        )
+        self.assertIn("containing 'test'", reason)
+
+    def test_remote_host_requires_database_url_with_a_different_database(self):
+        test_url = "postgresql://user:pass@db.example.test/primer_test"
+        self.assertIn("requires DATABASE_URL", database_url_skip_reason(test_url, None, "1"))
+        self.assertIn(
+            "must differ",
+            database_url_skip_reason(
+                test_url,
+                "postgresql://other:secret@prod.example.test/primer_test",
+                "1",
+            ),
+        )
+
+    def test_remote_pooler_host_is_rejected_with_clear_reason(self):
+        reason = database_url_skip_reason(
+            "postgresql://user:pass@ep-example-pooler.region.aws.neon.tech/primer_test",
+            "postgresql://user:pass@db.example.test/primer_dev",
+            "1",
+        )
+        self.assertIn("pooler hosts are not allowed", reason)
+
+    def test_remote_host_allowed_only_when_every_remote_guard_passes(self):
+        self.assertIsNone(database_url_skip_reason(
+            "postgresql://user:pass@db.example.test/primer_test",
+            "postgresql://user:pass@db.example.test/primer_dev",
+            "1",
+        ))
 
 
 class DatabaseIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.database_url = os.environ.get("PRIMER_TEST_DATABASE_URL")
-        if not cls.database_url:
-            raise unittest.SkipTest("PRIMER_TEST_DATABASE_URL is not configured")
-        info = conninfo_to_dict(cls.database_url)
-        host = info.get("host", "")
-        dbname = info.get("dbname", "").lower()
-        if host not in {"localhost", "127.0.0.1", "::1", ""} or "test" not in dbname:
-            raise unittest.SkipTest("Integration tests require a loopback database with 'test' in its name")
-
+        cls.database_url = os.environ.get("TEST_DATABASE_URL")
+        configured_database_url = os.environ.get("DATABASE_URL") or CONFIG_DATABASE_URL
+        skip_reason = database_url_skip_reason(
+            cls.database_url,
+            configured_database_url,
+            os.environ.get("PRIMER_ALLOW_REMOTE_TEST_DB"),
+        )
+        if skip_reason:
+            raise unittest.SkipTest(skip_reason)
         # This integration suite intentionally never uses DATABASE_URL.
         import core.db as db
         db.DATABASE_URL = cls.database_url
@@ -43,10 +136,10 @@ class DatabaseIntegrationTests(unittest.TestCase):
             required = {
                 "users", "skills", "bkt_parameters", "mastery_state",
                 "polynomial_questions", "question_assignments", "interactions",
-                "schema_migrations",
+                "schema_migrations", "practice_sessions", "student_profile", "agent_runs",
             }
             if not required.issubset(tables):
-                raise unittest.SkipTest("Apply migrations 001–007 to the isolated test database first")
+                raise unittest.SkipTest("Apply migrations 001–012 to the isolated test database first")
             active_column = conn.execute(
                 "SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'is_active'"
             ).fetchone()
@@ -58,6 +151,12 @@ class DatabaseIntegrationTests(unittest.TestCase):
             ).fetchone()
             if not trained_migration:
                 raise unittest.SkipTest("The isolated test database needs migration 007")
+            latest_migration = conn.execute(
+                "SELECT 1 FROM schema_migrations WHERE filename = %s",
+                ("012_sessions_agent.sql",),
+            ).fetchone()
+            if not latest_migration:
+                raise unittest.SkipTest("Apply migrations 008–012 to the isolated test database first")
             cls.concept_id = f"test.integration.{uuid4().hex[:12]}"
             cls.external_id = f"test.integration.{uuid4()}"
             conn.execute(

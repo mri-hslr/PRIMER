@@ -1,0 +1,614 @@
+{
+  "needs_teacher_review": true,
+  "fixes": {
+    "a_not_squared": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "added_instead_of_multiplied": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "added_instead_of_subtracting": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "b_not_squared": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_cubic",
+        "c9.poly.identities_square"
+      ]
+    },
+    "coefficient_as_root": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_theorem"
+      ]
+    },
+    "coefficient_as_zero": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.zero_of_poly"
+      ]
+    },
+    "coefficient_of_next_term": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.terms_coeff"
+      ]
+    },
+    "coefficient_of_previous_term": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.terms_coeff"
+      ]
+    },
+    "coefficients_added_not_multiplied": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "confused_terms_with_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_degree"
+      ]
+    },
+    "constant_and_one": {
+      "text": "Check a factorisation by multiplying the factors back together, including their signs and coefficients. For example, (x − 2)(x + 2) = x² − 4.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "constant_term_as_coefficient": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.terms_coeff"
+      ]
+    },
+    "constant_term_as_remainder": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "constant_term_as_root": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_theorem"
+      ]
+    },
+    "constant_term_as_zero": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.zero_linear",
+        "c9.poly.zero_of_poly"
+      ]
+    },
+    "constants_swapped": {
+      "text": "Check a factorisation by multiplying the factors back together, including their signs and coefficients. For example, (x − 2)(x + 2) = x² − 4.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "counted_constant_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "counted_like_terms_separately": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.classify_terms"
+      ]
+    },
+    "counted_terms": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "did_not_divide_by_a": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.zero_linear"
+      ]
+    },
+    "did_not_factor_fully": {
+      "text": "Check a factorisation by multiplying the factors back together, including their signs and coefficients. For example, (x − 2)(x + 2) = x² − 4.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "did_not_root_the_coefficient": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "did_not_root_the_constant": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "did_not_take_out_greatest_number": {
+      "text": "A common factor must divide every term inside the brackets. For example, 6x + 9 = 3(2x + 3), because both terms are divided by 3.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "distributed_only_first_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "distributed_to_first_term_only": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "divided_only_the_first_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "dropped_a_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "dropped_cubic_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.factor_theorem"
+      ]
+    },
+    "dropped_leading_coefficients": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "exponent_as_coefficient": {
+      "text": "The coefficient is the number multiplying the exact power the question asks about. In 4x² + 3x, the coefficient of x² is 4.",
+      "concept_ids": [
+        "c9.poly.terms_coeff"
+      ]
+    },
+    "first_term_power_as_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "forgot_cross_terms": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "forgot_middle_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "forgot_middle_terms": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.identities_cubic"
+      ]
+    },
+    "forgot_the_3": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_cubic"
+      ]
+    },
+    "forgot_to_change_sign": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.zero_linear"
+      ]
+    },
+    "forgot_to_divide_by_b": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "forgot_to_divide_last_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "forgot_to_double_xy": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "forgot_to_multiply_by_a": {
+      "text": "In division, keep each quotient step and the remainder in its own place. For example, 7 divided by 3 is quotient 2 with remainder 1.",
+      "concept_ids": [
+        "c9.poly.long_division"
+      ]
+    },
+    "forgot_to_multiply_by_s": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_cubic"
+      ]
+    },
+    "forgot_to_multiply_x": {
+      "text": "Multiply every term in one bracket by every term in the other bracket. For example, (x + 1)(x + 2) = x² + 3x + 2.",
+      "concept_ids": [
+        "c9.poly.value_at_point"
+      ]
+    },
+    "forgot_to_square_a": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_theorem"
+      ]
+    },
+    "fractional_exponent": {
+      "text": "A polynomial uses whole-number powers of x starting at zero; x cannot be in a denominator or under a root. For example, x² + 1 is a polynomial, but 1/x is not.",
+      "concept_ids": [
+        "c9.poly.intro"
+      ]
+    },
+    "ignored_a": {
+      "text": "In division, keep each quotient step and the remainder in its own place. For example, 7 divided by 3 is quotient 2 with remainder 1.",
+      "concept_ids": [
+        "c9.poly.long_division"
+      ]
+    },
+    "ignored_leading_term_of_second": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "ignored_xy": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_cubic",
+        "c9.poly.identities_square"
+      ]
+    },
+    "inverted_ratio": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.zero_linear"
+      ]
+    },
+    "inverted_root": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "leading_coefficient_as_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "leading_coefficient_as_remainder": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "lowest_power_as_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "middle_term_not_doubled": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "miscounted_terms": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_terms"
+      ]
+    },
+    "missed_a_product": {
+      "text": "Multiply every term in one bracket by every term in the other bracket. For example, (x + 1)(x + 2) = x² + 3x + 2.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "missed_one_cross_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "multiplied_degrees": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "named_by_first_factor": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_degree"
+      ]
+    },
+    "named_by_highest_factor": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_degree"
+      ]
+    },
+    "negative_exponent": {
+      "text": "A polynomial uses whole-number powers of x starting at zero; x cannot be in a denominator or under a root. For example, x² + 1 is a polynomial, but 1/x is not.",
+      "concept_ids": [
+        "c9.poly.intro"
+      ]
+    },
+    "off_by_one": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_degree",
+        "c9.poly.degree",
+        "c9.poly.factor_theorem",
+        "c9.poly.zero_of_poly"
+      ]
+    },
+    "one_sign_flipped": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.factor_cubic",
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "power_treated_as_multiply": {
+      "text": "Multiply every term in one bracket by every term in the other bracket. For example, (x + 1)(x + 2) = x² + 3x + 2.",
+      "concept_ids": [
+        "c9.poly.value_at_point"
+      ]
+    },
+    "remainder_mixed_into_quotient": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.long_division"
+      ]
+    },
+    "right_sum_wrong_product": {
+      "text": "Check a factorisation by multiplying the factors back together, including their signs and coefficients. For example, (x − 2)(x + 2) = x² − 4.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "sign_error": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.factor_theorem",
+        "c9.poly.identities_cubic",
+        "c9.poly.identities_square",
+        "c9.poly.multiply"
+      ]
+    },
+    "sign_error_difference": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "sign_error_in_middle": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "sign_flipped": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic",
+        "c9.poly.factor_theorem",
+        "c9.poly.terms_coeff",
+        "c9.poly.zero_of_poly"
+      ]
+    },
+    "sign_not_changed_on_last_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "sign_not_distributed": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "sign_of_middle_term_ignored": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "sign_slip_in_constant": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.multiply"
+      ]
+    },
+    "sign_slip_in_last_factor": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "sign_slip_on_last_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "signs_flipped": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.factor_quadratic"
+      ]
+    },
+    "signs_of_roots_flipped": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_cubic"
+      ]
+    },
+    "subtracted_instead_of_added": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.add_sub"
+      ]
+    },
+    "sum_of_coefficients_as_remainder": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "sum_of_exponents": {
+      "text": "Write the step the question asks for, then check it by substituting or expanding. For example, (x + 1)(x + 2) expands to x² + 3x + 2.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "term_count_as_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "took_larger_degree": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.degree"
+      ]
+    },
+    "took_out_only_the_number": {
+      "text": "A common factor must divide every term inside the brackets. For example, 6x + 9 = 3(2x + 3), because both terms are divided by 3.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "took_out_only_x": {
+      "text": "A common factor must divide every term inside the brackets. For example, 6x + 9 = 3(2x + 3), because both terms are divided by 3.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "used_difference_of_squares": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities"
+      ]
+    },
+    "used_square_identity": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.factor_by_identities",
+        "c9.poly.identities_square"
+      ]
+    },
+    "used_wrong_sign_of_a": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.long_division"
+      ]
+    },
+    "used_wrong_sign_of_root": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "used_x_plus_a": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_theorem"
+      ]
+    },
+    "variable_in_denominator": {
+      "text": "A polynomial uses whole-number powers of x starting at zero; x cannot be in a denominator or under a root. For example, x² + 1 is a polynomial, but 1/x is not.",
+      "concept_ids": [
+        "c9.poly.intro"
+      ]
+    },
+    "variable_under_root": {
+      "text": "A polynomial uses whole-number powers of x starting at zero; x cannot be in a denominator or under a root. For example, x² + 1 is a polynomial, but 1/x is not.",
+      "concept_ids": [
+        "c9.poly.intro"
+      ]
+    },
+    "wrong_name": {
+      "text": "The degree is the greatest exponent with a nonzero coefficient, not the first term or number of terms. For example, 4x³ + 2x has degree 3.",
+      "concept_ids": [
+        "c9.poly.classify_degree",
+        "c9.poly.classify_terms"
+      ]
+    },
+    "wrong_sign_in_middle": {
+      "text": "A power identity includes its middle terms, so expand one part at a time. For example, (x + 2)² = x² + 4x + 4.",
+      "concept_ids": [
+        "c9.poly.identities_cubic"
+      ]
+    },
+    "wrong_sign_inside_bracket": {
+      "text": "A common factor must divide every term inside the brackets. For example, 6x + 9 = 3(2x + 3), because both terms are divided by 3.",
+      "concept_ids": [
+        "c9.poly.factor_common"
+      ]
+    },
+    "wrong_sign_of_middle_term": {
+      "text": "Combine like terms before counting, and count different powers rather than separate pieces. For example, x + x + 1 becomes 2x + 1, which has two terms.",
+      "concept_ids": [
+        "c9.poly.identities_square"
+      ]
+    },
+    "wrong_sign_of_root": {
+      "text": "Use the divisor carefully and keep the remainder separate from the quotient. For example, when dividing by x − 2, the remainder is found by evaluating p(2).",
+      "concept_ids": [
+        "c9.poly.remainder_theorem"
+      ]
+    },
+    "wrong_sign_of_x": {
+      "text": "Keep each sign attached to its term; a minus before brackets changes every sign inside. For example, −(x − 2) = −x + 2.",
+      "concept_ids": [
+        "c9.poly.value_at_point"
+      ]
+    },
+    "wrong_third_root": {
+      "text": "A zero makes the whole polynomial equal zero, so solve the full equation and check your sign. For example, x − 5 = 0 gives x = 5.",
+      "concept_ids": [
+        "c9.poly.factor_cubic"
+      ]
+    }
+  }
+}
