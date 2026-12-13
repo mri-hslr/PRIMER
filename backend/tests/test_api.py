@@ -11,6 +11,7 @@ from werkzeug.security import generate_password_hash
 
 from app import create_app
 from core.auth import generate_token
+from core.repository import HintLimitError
 from config import FRONTEND_ORIGINS
 
 
@@ -80,8 +81,8 @@ class ApiContractTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         vite_config = (root / "frontend/vite.config.ts").read_text()
         backend_config = (root / "backend/config.py").read_text()
-        self.assertIn('PORT = int(os.getenv("PORT", "5050"))', backend_config)
-        self.assertIn("http://127.0.0.1:5050", vite_config)
+        self.assertIn('PORT = int(os.getenv("PORT", "5051"))', backend_config)
+        self.assertIn("http://127.0.0.1:5051", vite_config)
         self.assertNotIn("http://127.0.0.1:5000", vite_config)
 
     @patch("api.routes.create_student_user", side_effect=__import__("psycopg").errors.UniqueViolation("duplicate"))
@@ -166,12 +167,64 @@ class ApiContractTests(unittest.TestCase):
     @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
     @patch("api.routes.get_or_create_suggested_assignment")
     def test_active_assignment_returns_safe_projection(self, get_assignment, _get_user):
-        get_assignment.return_value = {"assignment_id": "a", "concept_id": "c", "question_text": "q", "hints": []}
+        get_assignment.return_value = {"assignment_id": "a", "concept_id": "c", "question_text": "q", "hints_total": 0, "hints_revealed": 0}
         response = self.client.get("/api/assignments/active", headers=self.auth())
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("answer", response.json["assignment"])
         self.assertNotIn("check_payload", response.json["assignment"])
+        self.assertNotIn("hints", response.json["assignment"])
+        self.assertIn("hints_total", response.json["assignment"])
         get_assignment.assert_called_once_with(42, None)
+
+    @patch("api.routes.get_session_summary", return_value=None)
+    @patch("api.routes.continue_practice_session", return_value={
+        "assignment": None,
+        "session": {"ended": True, "end_reason": "mastery", "id": "00000000-0000-0000-0000-000000000002", "summary": None},
+    })
+    @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
+    def test_ended_session_returns_200_and_starts_new_only_on_continue(self, _get_user, continue_session, summary):
+        response = self.client.get("/api/assignments/active?continue=true", headers=self.auth())
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.json["assignment"])
+        self.assertTrue(response.json["session"]["ended"])
+        continue_session.assert_called_once_with(42, None)
+        summary.assert_called_once()
+
+    @patch("api.routes.get_session_summary", return_value=None)
+    @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
+    def test_session_summary_does_not_leak_other_users_session(self, _get_user, summary):
+        response = self.client.get("/api/sessions/00000000-0000-0000-0000-000000000002/summary", headers=self.auth())
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json["error"]["code"], "SESSION_NOT_FOUND")
+
+    @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
+    @patch("api.routes.get_hint")
+    def test_hint_endpoint_returns_only_one_server_revealed_hint(self, get_hint, _get_user):
+        get_hint.return_value = {"hint": "Collect the like terms.", "hints_revealed": 1, "hints_total": 3}
+        assignment_id = "00000000-0000-0000-0000-000000000001"
+        response = self.client.post(f"/api/assignments/{assignment_id}/hint", headers=self.auth())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["hint"]["hints_revealed"], 1)
+        self.assertNotIn("solution", response.json)
+        get_hint.assert_called_once_with(42, assignment_id)
+
+    @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
+    @patch("api.routes.get_hint", side_effect=HintLimitError())
+    def test_hint_endpoint_uses_409_when_hints_are_exhausted(self, _get_hint, _get_user):
+        response = self.client.post(
+            "/api/assignments/00000000-0000-0000-0000-000000000001/hint",
+            headers=self.auth(),
+        )
+        self.assertEqual(response.status_code, 409)
+
+    @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
+    @patch("api.routes.get_hint", side_effect=LookupError())
+    def test_hint_endpoint_uses_404_for_non_owned_or_inactive_assignment(self, _get_hint, _get_user):
+        response = self.client.post(
+            "/api/assignments/00000000-0000-0000-0000-000000000001/hint",
+            headers=self.auth(),
+        )
+        self.assertEqual(response.status_code, 404)
 
     @patch("core.auth.get_user_by_id", return_value={"id": 42, "email": "x", "display_name": "x", "role": "student", "is_active": True})
     @patch("api.routes.submit_answer")

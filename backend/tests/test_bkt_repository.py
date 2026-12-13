@@ -90,7 +90,7 @@ class BKTRepositoryTests(unittest.TestCase):
         sql = " ".join(conn.cursors[0].sql.lower().split())
         self.assertIn("on conflict (user_id, concept_id) do update", sql)
         self.assertIn("p_known = excluded.p_known", sql)
-        self.assertEqual(conn.cursors[0].params, (7, "c9.poly.intro", .82))
+        self.assertEqual(conn.cursors[0].params, (7, "c9.poly.intro", .82, .82))
 
     def test_unseen_kc_states_are_initialized_once_from_exact_model_lookup(self):
         conn = FakeConnection([("c9.poly.intro", None), ("c9.poly.value_at_point", None)])
@@ -100,7 +100,8 @@ class BKTRepositoryTests(unittest.TestCase):
             (9, "c9.poly.intro"), (9, "c9.poly.value_at_point"),
         ])
         self.assertEqual([row[2] for row in inserted], [BKT_MODEL.global_parameters.l0] * 2)
-        self.assertEqual([row[3] for row in inserted], ["bkt_prior", "bkt_prior"])
+        self.assertEqual([row[3] for row in inserted], [BKT_MODEL.global_parameters.l0] * 2)
+        self.assertEqual([row[4] for row in inserted], ["bkt_prior", "bkt_prior"])
         self.assertIn("on conflict (user_id, concept_id) do nothing", conn.cursors[-1].sql.lower())
 
     def test_unseen_state_migrates_latest_legacy_mastery_instead_of_resetting_to_prior(self):
@@ -109,8 +110,10 @@ class BKTRepositoryTests(unittest.TestCase):
         inserted = conn.cursors[-1].executemany_params
         self.assertEqual(inserted[0][2], .88)
         self.assertEqual(inserted[1][2], BKT_MODEL.global_parameters.l0)
-        self.assertEqual(inserted[0][3], "history_replay")
-        self.assertEqual(inserted[1][3], "bkt_prior")
+        self.assertEqual(inserted[0][3], .88)
+        self.assertEqual(inserted[0][4], "history_replay")
+        self.assertEqual(inserted[1][3], BKT_MODEL.global_parameters.l0)
+        self.assertEqual(inserted[1][4], "bkt_prior")
         self.assertIn("on conflict (user_id, concept_id) do nothing", conn.cursors[0].sql.lower())
 
     def test_invalid_mastery_cannot_be_persisted(self):

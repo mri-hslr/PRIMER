@@ -3,11 +3,12 @@ import katex from "katex"
 
 const expressionPattern = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\))/g
 const plainPolynomialPattern = /(?<![\p{L}\w])(?:[+-]?\s*\d*\s*[a-z](?:\s*\^\s*\(?-?\d+\)?)?)(?:\s*[+-]\s*(?:\d*\s*)?[a-z]?(?:\s*\^\s*\(?-?\d+\)?)?)+(?![\p{L}\w])/giu
+const plainPolynomialSplitPattern = new RegExp(`(${plainPolynomialPattern.source})`, plainPolynomialPattern.flags)
 
 function toRenderParts(text: string) {
   return text.split(expressionPattern).flatMap((part) => {
     if (isMathExpression(part)) return [part]
-    return part.split(plainPolynomialPattern).map((piece) => {
+    return part.split(plainPolynomialSplitPattern).map((piece) => {
       plainPolynomialPattern.lastIndex = 0
       if (!plainPolynomialPattern.test(piece)) return piece
       return `$${piece.replace(/([a-z])\^\(?(-?\d+)\)?/gi, "$1^{$2}")}$`

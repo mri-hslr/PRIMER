@@ -25,6 +25,7 @@ def bkt_update(
     p_t: float,
     p_g: float,
     p_s: float,
+    weight: float = 1.0,
 ) -> float:
     """
     Update the probability that a student knows a skill.
@@ -38,6 +39,7 @@ def bkt_update(
     p_t = _validate_probability("p_t", p_t)
     p_g = _validate_probability("p_g", p_g)
     p_s = _validate_probability("p_s", p_s)
+    weight = _validate_probability("weight", weight)
 
     if type(response) is not int or response not in (0, 1):
         raise ValueError("response must be integer 0 or 1")
@@ -70,10 +72,11 @@ def bkt_update(
         + (1 - p_after_observation) * p_t
     )
 
-    return _validate_probability(
-        "updated mastery",
-        p_after_learning,
-    )
+    p_after_learning = _validate_probability("updated mastery", p_after_learning)
+    if response == 1:
+        p_after_learning = p_knowledge + weight * (p_after_learning - p_knowledge)
+
+    return _validate_probability("updated mastery", p_after_learning)
 
 
 def predict_correct(

@@ -9,11 +9,10 @@ from psycopg import Error as PsycopgError
 from psycopg.errors import UniqueViolation
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from core.answer_service import submit_answer
 from core.auth import generate_token, require_auth, validate_jwt_config
-from core.learning import get_learning_map, get_or_create_suggested_assignment, get_progress
-from core.repository import create_student_user, get_user_by_email
-from core.llm import GROQ_MODEL, client as tutor_client
+from core.repository import HintLimitError, create_student_user, get_user_by_email, get_session_summary
+from core.service import get_hint, get_learning_map, get_or_create_suggested_assignment, continue_practice_session, get_progress, submit_answer
+from core.llm import client as tutor_client
 
 api_bp = Blueprint("api", __name__)
 
@@ -105,7 +104,15 @@ def active_assignment(user):
         preferred_concept = request.args.get("concept_id")
         if preferred_concept is not None and (not preferred_concept.strip() or len(preferred_concept) > 120):
             return _error("INVALID_CONCEPT", "The selected concept identifier is invalid.", 400)
-        assignment = get_or_create_suggested_assignment(user["id"], preferred_concept)
+        continue_session = request.args.get("continue", "false").lower() == "true"
+        assignment = (
+            continue_practice_session(user["id"], preferred_concept)
+            if continue_session else get_or_create_suggested_assignment(user["id"], preferred_concept)
+        )
+        if "session" in assignment:
+            if assignment["session"].get("id"):
+                assignment["session"]["summary"] = get_session_summary(user["id"], assignment["session"]["id"])
+            return jsonify(assignment)
         return jsonify({"assignment": assignment})
     except LookupError:
         return _error("NO_ELIGIBLE_ASSIGNMENT", "No eligible questions are currently available.", 404)
@@ -115,6 +122,27 @@ def active_assignment(user):
     except Exception:
         logging.exception("Active assignment lookup failed")
         return _error("INTERNAL_ERROR", "Unable to load an assignment.", 500)
+
+
+@api_bp.post("/api/assignments/<assignment_id>/hint")
+@require_auth(roles=("student",))
+def assignment_hint(user, assignment_id: str):
+    try:
+        assignment_id = str(UUID(assignment_id))
+    except (ValueError, AttributeError):
+        return _error("INVALID_ASSIGNMENT_ID", "The assignment identifier is invalid.", 400)
+    try:
+        return jsonify({"hint": get_hint(int(user["id"]), assignment_id)})
+    except LookupError:
+        return _error("ASSIGNMENT_UNAVAILABLE", "The assignment is unavailable or has already been answered.", 404)
+    except HintLimitError:
+        return _error("NO_HINTS_REMAINING", "There are no more hints for this question.", 409)
+    except (PsycopgError, RuntimeError):
+        logging.exception("Hint request failed")
+        return _error("SERVICE_UNAVAILABLE", "Hints are temporarily unavailable.", 503)
+    except Exception:
+        logging.exception("Hint request failed")
+        return _error("INTERNAL_ERROR", "Unable to load a hint.", 500)
 
 
 @api_bp.post("/api/assignments/<assignment_id>/answer")
@@ -135,13 +163,8 @@ def answer_assignment(user, assignment_id: str):
         return _error("INVALID_ANSWER", "Answer must contain between 1 and 4096 characters.", 400)
     response_time_ms = data.get("response_time_ms")
     hints_used = data.get("hints_used", 0)
-    if response_time_ms is not None and (
-        isinstance(response_time_ms, bool) or not isinstance(response_time_ms, int)
-        or not 0 <= response_time_ms <= 86_400_000
-    ):
-        return _error("INVALID_TELEMETRY", "response_time_ms must be between 0 and 86400000.", 400)
-    if isinstance(hints_used, bool) or not isinstance(hints_used, int) or not 0 <= hints_used <= 20:
-        return _error("INVALID_TELEMETRY", "hints_used must be between 0 and 20.", 400)
+    # These legacy client fields are retained for comparison only. The service
+    # uses server-side hint and timing data for every adaptive decision.
     try:
         result = submit_answer(
             user_id=int(user["id"]),
@@ -160,6 +183,11 @@ def answer_assignment(user, assignment_id: str):
             "predicted_probability_correct": result["predicted_p_correct"],
             "action": result["action"],
             "next_difficulty": result["next_difficulty"],
+            "hints_used": result.get("hints_used"),
+            "response_time_ms": result.get("response_time_ms"),
+            "update_weight": result.get("update_weight"),
+            "low_confidence": result.get("low_confidence", False),
+            "remediation": result.get("remediation"),
         }})
     except LookupError:
         return _error("ASSIGNMENT_UNAVAILABLE", "The assignment is unavailable or has already been answered.", 404)
@@ -207,6 +235,35 @@ def progress(user):
         return _error("INTERNAL_ERROR", "Unable to load progress.", 500)
 
 
+@api_bp.get("/api/sessions/<session_id>/summary")
+@require_auth(roles=("student",))
+def session_summary(user, session_id):
+    try:
+        summary = get_session_summary(user["id"], session_id)
+    except ValueError:
+        return _error("INVALID_SESSION_ID", "The session identifier is invalid.", 400)
+    except (PsycopgError, RuntimeError):
+        logging.exception("Session summary lookup failed")
+        return _error("SERVICE_UNAVAILABLE", "The session summary is temporarily unavailable.", 503)
+    if summary is None:
+        return _error("SESSION_NOT_FOUND", "Session summary not found.", 404)
+    return jsonify(summary)
+
+
+@api_bp.post("/api/sessions/end")
+@require_auth(roles=("student",))
+def end_session(user):
+    try:
+        from core.learning import end_current_session
+        summary = end_current_session(user["id"])
+        return jsonify({"summary": summary})
+    except LookupError:
+        return _error("SESSION_NOT_FOUND", "There is no active session to end.", 404)
+    except Exception:
+        logging.exception("Session close failed")
+        return _error("SERVICE_UNAVAILABLE", "The session could not be ended right now.", 503)
+
+
 @api_bp.post("/api/chat")
 @require_auth(roles=("student",))
 def tutor_chat(user):
@@ -219,35 +276,20 @@ def tutor_chat(user):
         return _error("INVALID_MESSAGE", "Message must contain between 1 and 4000 characters.", 400)
     if concept_id is not None and not isinstance(concept_id, str):
         return _error("INVALID_CONCEPT", "concept_id must be a string.", 400)
-    if tutor_client is None:
-        return _error("TUTOR_UNAVAILABLE", "The tutor service is not configured right now.", 503)
     try:
-        concepts = get_learning_map(user["id"])
-        context = None
         if concept_id:
-            context = next((item for item in concepts if item["concept_id"] == concept_id), None)
-            if context is None:
+            concepts = get_learning_map(user["id"])
+            if not any(item["concept_id"] == concept_id for item in concepts):
                 return _error("CONCEPT_NOT_FOUND", "That concept is not available in your learning map.", 404)
-        system_prompt = (
-            "You are PRIMER, a supportive learning companion. Help the learner reason; "
-            "offer hints and explanations, and do not claim to grade answers or change "
-            "mastery. The backend owns grading and learner estimates. Keep responses "
-            "clear, encouraging, and age-appropriate."
-        )
-        if context:
-            system_prompt += (
-                f" The learner is asking about {context['name']}: {context['description'] or ''}."
-                f" The backend currently labels understanding as {context['status']}"
-                + (f" with an estimate of {context['estimated_understanding']:.2f}." if context["estimated_understanding"] is not None else ".")
-            )
-        response = tutor_client.chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": message.strip()}],
-        )
-        reply = response.choices[0].message.content
-        if not isinstance(reply, str) or not reply.strip():
-            return _error("TUTOR_UNAVAILABLE", "The tutor could not create a response. Try again.", 503)
-        return jsonify({"reply": reply.strip(), "concept_id": concept_id})
+        from core.agent import chat
+        result = chat(int(user["id"]), message.strip(), tutor_client)
+        return jsonify({"reply": result["reply"], "concept_id": concept_id,
+                        "suggested_action": result.get("suggested_action")})
+    except RuntimeError as exc:
+        if str(exc) == "RATE_LIMITED":
+            return _error("RATE_LIMITED", "Please wait a few minutes before chatting again.", 429)
+        logging.exception("Tutor response generation failed")
+        return _error("TUTOR_UNAVAILABLE", "The tutor could not respond right now. Try again.", 503)
     except Exception:
         logging.exception("Tutor response generation failed")
         return _error("TUTOR_UNAVAILABLE", "The tutor could not respond right now. Try again.", 503)

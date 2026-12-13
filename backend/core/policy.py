@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Tuple
 
-from config import SKILL_ORDER
+from config import SKILL_ORDER, TUTOR_CONFIG
 
 """
 Small interpretable policy. These thresholds are prototype decisions,
@@ -16,13 +16,13 @@ def choose_action(
 ) -> Tuple[str, str]:
     recent = recent or []
 
-    if mastery < 0.40:
+    if mastery < TUTOR_CONFIG.remediate_threshold:
         return "TEACH / REMEDIATE", "easy"
 
-    if mastery < 0.70:
+    if mastery < TUTOR_CONFIG.practice_threshold:
         return "PRACTICE", "easy"
 
-    if mastery < 0.85:
+    if mastery < TUTOR_CONFIG.medium_difficulty_threshold:
         return "PRACTICE", "medium"
 
     if recent and recent[-1] == 0:
@@ -36,7 +36,7 @@ def choose_action(
 
 def is_mastered(mastery: float, recent: List[int]) -> bool:
     return (
-        mastery >= 0.85
+        mastery >= TUTOR_CONFIG.mastery_threshold
         and len(recent) >= 2
         and recent[-2:] == [1, 1]
     )
